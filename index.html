@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#1b5e3b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>جامع مسجد اقصیٰ حاضری ایپ</title>
+<style>
+:root{--g:#1b5e3b;--g2:#e7f3ec;--bg:#f6f3ea;--tx:#1d2420;--mu:#66706a;--bd:#d9d6c9;--red:#b3261e;--amb:#a86a00}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.8 "Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic","Droid Arabic Naskh",Tahoma,sans-serif;padding-bottom:76px}
+header{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+header h1{font-size:15px;margin:0;line-height:1.5;flex:1}
+header small{font-size:11px;opacity:.9;white-space:nowrap;text-align:left;line-height:1.4}
+main{padding:10px;max-width:760px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+.card h2{margin:0 0 8px;font-size:19px;color:var(--g)}
+.empty{text-align:center;color:var(--mu)}
+.warn{background:#fff3d6;border:1px solid #e8c36a;color:#6b4a00;border-radius:10px;padding:8px 12px;margin:10px;font-size:15px}
+.tag{display:inline-block;background:var(--g2);color:var(--g);border-radius:20px;padding:0 10px;font-size:14px}
+.mu{color:var(--mu);font-size:14px;margin:0 0 6px}
+label{display:block;margin:8px 0 2px;font-size:15px;color:var(--mu)}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:#fff;color:var(--tx)}
+textarea{min-height:70px}
+.search{margin-top:8px}
+.btn{font:inherit;font-size:16px;background:var(--g);color:#fff;border:0;border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.btn.sm{min-height:38px;padding:4px 12px;font-size:15px}
+.btn.gray{background:#e8e5d8;color:var(--tx)}
+.btn.red{background:var(--red)}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btns .btn{flex:1}
+.datebar{display:flex;gap:6px;align-items:center}
+.datebar input{flex:1;text-align:center}
+.datebar2{margin:4px 0;text-align:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{font:inherit;font-size:16px;border:1px solid var(--g);background:#fff;color:var(--g);border-radius:20px;padding:2px 14px;min-height:40px}
+.chip.on{background:var(--g);color:#fff}
+.sum{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.sum span{flex:1;min-width:70px;text-align:center;border-radius:10px;padding:2px 4px;font-size:14px;background:#f1efe5}
+.sum .p{background:#dff0e5;color:var(--g)}.sum .a{background:#fbe3e1;color:var(--red)}.sum .l{background:#fdefcf;color:var(--amb)}
+.tools{margin-top:6px}
+.row{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:8px 10px;margin-bottom:8px}
+.nm b{display:block;font-size:18px}
+.nm small,.crow small{display:block;color:var(--mu);font-size:13px}
+.sb{display:flex;gap:6px;margin-top:4px}
+.s{flex:1;font:inherit;font-size:15px;min-height:42px;border-radius:10px;border:1px solid var(--bd);background:#faf9f3;color:var(--mu)}
+.s.p.on{background:var(--g);border-color:var(--g);color:#fff}
+.s.a.on{background:var(--red);border-color:var(--red);color:#fff}
+.s.l.on{background:var(--amb);border-color:var(--amb);color:#fff}
+.crow{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.crow b{font-size:18px}
+.go{font-size:26px;color:var(--mu)}
+.tw{overflow-x:auto}
+.tbl{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+.tbl th,.tbl td{border:1px solid #bbb;padding:4px 6px;text-align:center;white-space:nowrap}
+.tbl th{background:var(--g2)}
+.tbl td.l{text-align:right}
+.lrow{border-top:1px dashed var(--bd);padding:6px 0;font-size:15px}
+.lrow:first-child{border-top:0}
+.lrow .g{color:var(--g)}
+.info p{margin:2px 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bd);display:flex;z-index:6}
+nav button{flex:1;font:inherit;font-size:12px;background:none;border:0;padding:4px 0 6px;color:var(--mu);line-height:1.4}
+nav button span{display:block;font-size:20px;line-height:1.3}
+nav button.on{color:var(--g);font-weight:bold;background:var(--g2)}
+nav button span{display:block;font-size:20px;line-height:1.3}
+nav button.on{color:var(--g);font-weight:bold;background:var(--g2)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.box{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:14px}
+.box h3{margin:0 0 6px;color:var(--g)}
+.cm{font-size:17px}
+#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#222;color:#fff;border-radius:20px;padding:6px 16px;font-size:15px;z-index:30;display:none;max-width:90%;text-align:center}
+.pt{display:none}
+.menub{font:inherit;font-size:26px;line-height:1;background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;width:44px;height:44px;flex:none}
+.dov{position:fixed;inset:0;z-index:25}
+.dshade{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+#dside{position:absolute;top:0;bottom:0;right:0;width:78%;max-width:310px;background:#fff;overflow:auto;box-shadow:-4px 0 18px rgba(0,0,0,.3);padding-bottom:20px}
+#dside .dh{background:var(--g);color:#fff;padding:16px 14px;font-size:18px}
+#dside .dh .av{background:#fff}
+#dside .dh small{display:block;opacity:.85;font-size:13px}
+#dside button{display:flex;gap:12px;align-items:center;width:100%;font:inherit;font-size:18px;background:none;border:0;border-bottom:1px solid #eee;padding:12px 16px;color:var(--tx);text-align:right;min-height:54px}
+#dside button span{font-size:24px;width:32px;text-align:center}
+#dside button.on{background:var(--g2);color:var(--g);font-weight:bold}
+
+.vbox{display:flex;gap:8px;align-items:center;margin:8px 0}
+.mic{font-size:26px;width:54px;height:54px;border-radius:50%;border:0;background:var(--g);color:#fff;flex:none}
+.mic.rec{background:var(--red);animation:pl 1s infinite}
+@keyframes pl{50%{opacity:.55}}
+.vrow{display:flex;justify-content:space-between;align-items:center;gap:6px;border-top:1px dashed var(--bd);padding:4px 0}
+.vrow .sb{width:62%;margin:0}
+.vrow .s{min-height:38px;font-size:14px}
+.cbtns{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.av{width:46px;height:46px;border-radius:50%;object-fit:cover;background:var(--g2);color:var(--g);display:inline-flex;align-items:center;justify-content:center;font-size:20px;flex:none;border:1px solid var(--bd)}
+.av.sm{width:34px;height:34px;font-size:16px}
+.clist{padding:0;overflow:hidden}
+.clist .li,.li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #eee;cursor:pointer}
+.clist .li:last-child{border-bottom:0}
+.li .no{width:26px;color:var(--mu);font-size:14px;text-align:center;flex:none}
+.li b{display:block;line-height:1.5}.li small{display:block;color:var(--mu);font-size:12px;line-height:1.4}
+.av.big{width:84px;height:84px;font-size:34px}
+.flex{display:flex;gap:10px;align-items:center}
+.photo{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tel{color:var(--g);text-decoration:none;font-weight:bold}
+.guser{display:flex;gap:10px;align-items:center;margin:6px 0}
+@media print{
+ header,nav,#drawer,.noprint,#modal,#toast,.warn{display:none!important}
+ body{background:#fff;padding:0;font-size:13px}
+ main{max-width:none;padding:0}
+ .card{border:0;padding:0}
+ .pt{display:block;text-align:center;font-size:20px;font-weight:bold}
+ .tw{overflow:visible}
+ .brk{page-break-after:always}
+ .tbl th{background:#eee!important;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header><button class="menub" data-act="menu" aria-label="مینو">☰</button><h1>🕌 جامع مسجد اقصیٰ حاضری ایپ</h1><small><span id="hcloud"></span> <span id="hdate"></span></small></header>
+<div id="warn"></div>
+<main id="view"></main>
+<nav id="nav"><button data-act="tab" data-v="prayers"><span>🕌</span>نماز حاضری</button><button data-act="tab" data-v="children"><span>👦</span>بچوں کا اندراج</button><button data-act="tab" data-v="quran"><span>📖</span>قرآن کلاس</button><button data-act="tab" data-v="lessons"><span>✍️</span>سبق پیش رفت</button></nav>
+<div id="drawer" class="dov" style="display:none"><div class="dshade" data-act="menu"></div><aside id="dside"></aside></div>
+<div id="modal"></div>
+<div id="toast"></div>
+
+<script>
+/* ---------- بنیادی چیزیں ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>iso(new Date());
+const parse=s=>{const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const DAYS=['اتوار','پیر','منگل','بدھ','جمعرات','جمعہ','ہفتہ'];
+const fmt=s=>{const d=parse(s);return DAYS[d.getDay()]+'، '+pad(d.getDate())+'-'+pad(d.getMonth()+1)+'-'+d.getFullYear()};
+const monthStart=()=>{const d=new Date();return iso(new Date(d.getFullYear(),d.getMonth(),1))};
+
+const PRAYERS=[['fajr','فجر'],['zuhr','ظہر'],['asr','عصر'],['maghrib','مغرب'],['isha','عشاء']];
+const SESSIONS=[['sub','صبح'],['sham','شام']];
+const STAT=[['p','حاضر'],['a','غیر حاضر'],['l','رخصت']];
+const GRADES=['عمدہ','اچھا','متوسط','کمزور'];
+const SL=k=>k==='prayers'?PRAYERS:SESSIONS;
+
+let S={children:[],prayers:{},quran:{},lessons:[],mod:0,meta:{},aliases:{},holidays:{},settings:{}};
+const ui={tab:'prayers',date:today(),slot:{prayers:'fajr',quran:'sub'},q:'',childId:null,
+  rep:{kind:'prayers',from:monthStart(),to:today(),child:'',month:today().slice(0,7)},cr:{from:monthStart(),to:today()}};
+
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600)}
+
+/* ---------- محفوظ کرنا (آف لائن، فون کے اندر) ---------- */
+const DB='aqsa_attendance',ST='kv';
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(ST);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function load(){
+ try{const db=await idb();const v=await new Promise((res,rej)=>{const q=db.transaction(ST).objectStore(ST).get('state');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});if(v)return v}catch(e){}
+ try{const j=localStorage.getItem('aqsa_state');if(j)return JSON.parse(j)}catch(e){}
+ return null;
+}
+async function doSave(){
+ try{const db=await idb();await new Promise((res,rej)=>{const tx=db.transaction(ST,'readwrite');tx.objectStore(ST).put(S,'state');tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});return}catch(e){}
+ try{localStorage.setItem('aqsa_state',JSON.stringify(S))}catch(e){toast('ڈیٹا محفوظ نہیں ہو سکا!')}
+}
+let saveT;
+function save(){S.mod=Date.now();clearTimeout(saveT);saveT=setTimeout(doSave,150);schedSync()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(saveT);doSave()}});
+
+/* ---------- ڈیٹا کے مددگار ---------- */
+const byName=(a,b)=>a.name.localeCompare(b.name,'ur');
+const grpList=m=>String((m&&m.groupsText)||'').split(/[,،]/).map(s=>s.trim()).filter(Boolean);
+const nrmArr=x=>Array.isArray(x)?x:Object.values(x||{});
+function memGroups(){const m=mem();if(m.admin===true)return null;const g=nrmArr(m.groups).filter(Boolean);return g.length?g:null}
+function inScope(c){
+ const g=memGroups(),cg=c.grp||'';
+ if(g&&g.indexOf(cg)<0)return false;
+ if(ui.grp==='__none')return !cg;
+ if(ui.grp&&cg!==ui.grp)return false;
+ return true;
+}
+function allGroups(){const s={};S.children.forEach(c=>{if(c.grp)s[c.grp]=1});return Object.keys(s).sort((a,b)=>a.localeCompare(b,'ur'))}
+function myGroups(){const mg=memGroups(),all=allGroups();return mg?all.filter(x=>mg.indexOf(x)>=0):all}
+function grpBar(){
+ const list=myGroups(),mg=memGroups();
+ const none=!mg&&list.length>0&&S.children.some(c=>!c.grp);
+ if(list.length+(none?1:0)<2)return '';
+ if(ui.grp&&ui.grp!=='__none'&&list.indexOf(ui.grp)<0)ui.grp='';
+ const chip=(v,t)=>'<button class="chip '+((ui.grp||'')===v?'on':'')+'" data-act="grp" data-v="'+esc(v)+'">'+esc(t)+'</button>';
+ return '<div class="chips noprint" style="margin:2px 0 8px">'+chip('',mg?'سب میری کلاسیں':'سب کلاسیں')+list.map(g=>chip(g,g)).join('')+(none?chip('__none','بغیر کلاس'):'')+'</div>';
+}
+const kidsAll=()=>S.children.filter(inScope).sort(byName);
+const act=()=>S.children.filter(c=>!c.muted&&inScope(c));
+/* چھٹی کے دن */
+const wk=kind=>nrmArr((S.settings.weekoff||{})[kind]).map(Number);
+function isOff(kind,d){const v=S.holidays[kind+'|'+d];if(v==='1')return true;if(v==='0')return false;return wk(kind).indexOf(parse(d).getDay())>=0}
+function setHol(kind,d,v){const k=kind+'|'+d;if(v===null)delete S.holidays[k];else S.holidays[k]=v;touch('h|'+k);save()}
+function toggleHol(kind,d){
+ const off=isOff(kind,d),weekly=wk(kind).indexOf(parse(d).getDay())>=0;
+ if(off)setHol(kind,d,weekly?'0':null);else setHol(kind,d,weekly?null:'1');
+}
+function toggleWeekoff(kind,i){
+ const wo=Object.assign({},S.settings.weekoff||{}),a=wk(kind).slice(),j=a.indexOf(i);
+ if(j>=0)a.splice(j,1);else a.push(i);
+ wo[kind]=a;S.settings.weekoff=wo;touch('s|weekoff');save();
+}
+const kids0=kidsAll;
+function kids(muted){const q=ui.q.trim();return kidsAll().filter(c=>!!c.muted===!!muted&&(!q||c.name.includes(q)||(c.father||'').includes(q)))}
+function getStat(kind,d,slot,id){const x=S[kind][d];return x&&x[slot]?x[slot][id]:undefined}
+function setStat(kind,d,slot,id,v){
+ if(!S[kind][d])S[kind][d]={};
+ if(!S[kind][d][slot])S[kind][d][slot]={};
+ if(v)S[kind][d][slot][id]=v;else delete S[kind][d][slot][id];
+ touch(kA(kind,d,slot,id));
+ save();
+}
+function countAll(kind,from,to){
+ const m={},slots=SL(kind).map(x=>x[0]);
+ for(const d in S[kind]){
+  if(d<from||d>to||isOff(kind,d))continue;
+  const day=S[kind][d];
+  for(const s of slots){
+   const o=day[s];if(!o)continue;
+   for(const id in o){const v=o[id];m[id]=m[id]||{};m[id][s]=m[id][s]||{p:0,a:0,l:0};if(m[id][s][v]!==undefined)m[id][s][v]++}
+  }
+ }
+ return m;
+}
+
+/* ---------- تصویر ---------- */
+function avatar(c,big,sm){
+ if(c&&c.photo)return '<img class="av'+(big?' big':sm?' sm':'')+'" src="'+esc(c.photo)+'" alt="">';
+ return '<span class="av'+(big?' big':sm?' sm':'')+'">'+esc(((c&&c.name)||'؟').trim().charAt(0))+'</span>';
+}
+function shrinkPhoto(file,cb,M0){
+ const fr=new FileReader();
+ fr.onload=()=>{
+  const im=new Image();
+  im.onload=()=>{
+   const M=M0||256,k=Math.min(1,M/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k);
+   const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+   cv.getContext('2d').drawImage(im,0,0,w,h);
+   cb(cv.toDataURL('image/jpeg',0.7));
+  };
+  im.onerror=()=>toast('یہ تصویر کھل نہیں سکی');
+  im.src=fr.result;
+ };
+ fr.readAsDataURL(file);
+}
+/* ---------- ڈائیلاگ ---------- */
+function openModal(h){$('#modal').innerHTML='<div class="ov"><div class="box">'+h+'</div></div>'}
+function closeModal(){$('#modal').innerHTML=''}
+function confirmBox(msg,yes,label){
+ openModal('<p class="cm">'+esc(msg)+'</p><div class="btns"><button class="btn red" id="cy">'+(label||'ہاں')+'</button><button class="btn gray" data-act="close">نہیں</button></div>');
+ $('#cy').onclick=()=>{closeModal();yes()};
+}
+
+/* ---------- نماز / قرآن کلاس حاضری ---------- */
+function viewAtt(kind){
+ if(!act().length)return '<div class="card empty">'+(S.children.length?'کوئی فعال بچہ نہیں (میوٹ ہیں یا اس کلاس میں نہیں)۔':'ابھی کوئی بچہ شامل نہیں۔')+'<br><button class="btn" data-act="tab" data-v="children">بچے شامل کریں</button></div>';
+ const slots=SL(kind),slot=ui.slot[kind];
+ return '<div class="card"><h2>'+(kind==='prayers'?'نماز حاضری':'صبح و شام قرآن کلاس حاضری')+'</h2>'+
+ '<div class="datebar"><button class="btn sm gray" data-act="day" data-n="-1">پچھلا دن</button><input type="date" id="dt" value="'+ui.date+'"><button class="btn sm gray" data-act="day" data-n="1">اگلا دن</button></div>'+
+ '<div class="datebar2">'+fmt(ui.date)+' '+(ui.date===today()?'<span class="tag">آج</span>':'<button class="btn sm" data-act="today">آج پر جائیں</button>')+'</div>'+
+ (isOff(kind,ui.date)?'<p class="mu" style="color:var(--amb);text-align:center">📅 چھٹی کا دن — اس دن کی حاضری فیصد اور پوزیشن میں شمار نہیں ہوگی</p>':'')+
+ '<div class="cbtns" style="justify-content:center"><button class="btn sm '+(isOff(kind,ui.date)?'':'gray')+'" data-act="hol">'+(isOff(kind,ui.date)?'✅ چھٹی ہٹائیں':'📅 اس دن چھٹی لگائیں')+'</button></div>'+
+ '<details class="noprint"'+(ui.wkOpen?' open':'')+'><summary class="mu">ہفتہ وار چھٹی مقرر کریں</summary><div class="chips">'+DAYS.map((n,i)=>'<button class="chip '+(wk(kind).indexOf(i)>=0?'on':'')+'" data-act="wk" data-v="'+i+'">'+n+'</button>').join('')+'</div></details>'+
+ '<div class="chips">'+slots.map(s=>'<button class="chip '+(s[0]===slot?'on':'')+'" data-act="slot" data-v="'+s[0]+'">'+s[1]+'</button>').join('')+'</div>'+
+ '<div id="sum" class="sum"></div>'+
+ '<div class="tools"><button class="btn sm" data-act="voice">🎤 بول کر حاضری لگائیں</button> <button class="btn sm gray" data-act="allp">باقی سب کو حاضر لگائیں</button></div>'+
+ '<input id="q" class="search" placeholder="نام سے تلاش کریں" value="'+esc(ui.q)+'"></div><div id="list"></div>';
+}
+function sumAtt(kind){
+ const slot=ui.slot[kind];let p=0,a=0,l=0,u=0;
+ act().forEach(c=>{const v=getStat(kind,ui.date,slot,c.id);if(v==='p')p++;else if(v==='a')a++;else if(v==='l')l++;else u++});
+ return '<span class="p">حاضر '+p+'</span><span class="a">غیر حاضر '+a+'</span><span class="l">رخصت '+l+'</span><span>باقی '+u+'</span>';
+}
+function listAtt(kind){
+ const k=kids(),slot=ui.slot[kind];
+ if(!k.length)return '<div class="card empty">کوئی بچہ نہیں ملا</div>';
+ return k.map(c=>{
+  const st=getStat(kind,ui.date,slot,c.id);
+  return '<div class="row"><div class="flex">'+avatar(c)+'<div class="nm"><b>'+esc(c.name)+'</b><small>'+esc(c.father?'والد: '+c.father:'')+(c.cls?' • '+esc(c.cls):'')+'</small>'+(st&&byName2(kA(kind,ui.date,slot,c.id))?'<small>✍ '+esc(byName2(kA(kind,ui.date,slot,c.id)))+'</small>':'')+'</div></div><div class="sb">'+
+  STAT.map(s=>'<button class="s '+s[0]+' '+(st===s[0]?'on':'')+'" data-act="set" data-id="'+c.id+'" data-v="'+s[0]+'">'+s[1]+'</button>').join('')+'</div>'+
+  (st==='a'?'<div class="cbtns"><span class="mu">والد سے رابطہ:</span><button class="btn sm" data-act="qwa" data-id="'+c.id+'">💬 واٹس ایپ</button><button class="btn sm gray" data-act="qcall" data-id="'+c.id+'">📞 کال</button><button class="btn sm gray" data-act="contact" data-id="'+c.id+'" data-v="absent" data-x="att">✏ پیغام</button></div>':'')+'</div>';
+ }).join('');
+}
+
+/* ---------- بچوں کا اندراج ---------- */
+function viewChildren(){
+ return '<div class="card"><h2>بچوں کا اندراج <span class="tag">'+S.children.length+'</span></h2><button class="btn" data-act="addchild" style="width:100%">+ نیا بچہ شامل کریں</button><input id="q" class="search" placeholder="نام سے تلاش کریں" value="'+esc(ui.q)+'"></div><div id="list"></div>';
+}
+function listChildren(){
+ const k=kids(false),m=kids(true);
+ const row=(c,i)=>'<div class="li" style="'+(c.muted?'opacity:.6':'')+'" data-act="open" data-id="'+c.id+'"><span class="no">'+(i+1)+'</span>'+avatar(c,false,true)+'<div style="flex:1"><b>'+esc(c.name)+'</b><small>'+esc(c.father?'والد: '+c.father:'')+(c.cls?' • '+esc(c.cls):'')+(c.grp?' • 🏷 '+esc(c.grp):'')+'</small></div><span class="go">‹</span></div>';
+ let o=k.length?'<div class="card clist">'+k.map(row).join('')+'</div>':'<div class="card empty">'+(S.children.length?(m.length&&!ui.q?'کوئی فعال بچہ نہیں':'کوئی بچہ نہیں ملا'):'ابھی کوئی بچہ شامل نہیں۔ اوپر سے پہلا بچہ شامل کریں۔')+'</div>';
+ if(m.length)o+='<p class="mu" style="margin:14px 4px 6px">🔇 میوٹ بچے ('+m.length+') — حاضری میں نظر نہیں آتے، ریکارڈ محفوظ ہے</p><div class="card clist">'+m.map(row).join('')+'</div>';
+ return o;
+}
+function childForm(id){
+ const c=id?S.children.find(x=>x.id===id):{};
+ ui.tmpPhoto=c.photo||'';
+ openModal('<h3>'+(id?'بچے کی معلومات درست کریں':'نیا بچہ شامل کریں')+'</h3>'+
+ '<label>بچے کا نام *</label><input id="f_name" value="'+esc(c.name)+'">'+
+ '<label>والد کا نام</label><input id="f_father" value="'+esc(c.father)+'">'+
+ '<label>والد کا فون نمبر (اختیاری)</label><input id="f_phone" type="tel" dir="ltr" value="'+esc(c.phone)+'" placeholder="03xx-xxxxxxx">'+
+ '<label>کلاس / گروپ</label><input id="f_grp" list="dl_grp" value="'+esc(id?c.grp:(ui.grp&&ui.grp!=='__none'?ui.grp:(memGroups()&&memGroups().length===1?memGroups()[0]:'')))+'" placeholder="مثلاً ناظرہ، حفظ، قاعدہ"><datalist id="dl_grp">'+myGroups().map(g=>'<option value="'+esc(g)+'">').join('')+'</datalist>'+
+ '<label>عمر یا جماعت</label><input id="f_cls" value="'+esc(c.cls)+'" placeholder="مثلاً 9 سال / تیسری جماعت">'+
+ '<label>بچے کی تصویر (اختیاری)</label><div class="photo"><span id="f_pv">'+avatar(c,true)+'</span><button class="btn sm" data-act="pickcam">📷 کیمرہ سے کھینچیں</button><button class="btn sm gray" data-act="pickgal">🖼 گیلری سے چنیں</button><button class="btn sm gray" data-act="rmphoto">ہٹائیں</button><input type="file" id="f_cam" accept="image/*" capture="environment" style="display:none"><input type="file" id="f_file" accept="image/*" style="display:none"></div>'+
+ '<label>نوٹ (اختیاری)</label><textarea id="f_note">'+esc(c.note)+'</textarea>'+
+ '<div class="btns"><button class="btn" data-act="savechild" data-id="'+(id||'')+'">محفوظ کریں</button>'+
+ (id?'':'<button class="btn" data-act="savechild" data-next="1">محفوظ کر کے اگلا</button>')+
+ '<button class="btn gray" data-act="close">منسوخ</button></div>');
+ setTimeout(()=>{const f=$('#f_name');if(f)f.focus()},50);
+}
+function saveChild(id,next){
+ const name=$('#f_name').value.trim();
+ if(!name){toast('بچے کا نام لکھنا ضروری ہے');return}
+ const grp=$('#f_grp').value.trim(),mg=memGroups();
+ if(mg&&mg.indexOf(grp)<0){toast('آپ صرف اپنی کلاس کے بچے شامل کر سکتے ہیں: '+mg.join('، '));return}
+ const data={name,grp:grp,father:$('#f_father').value.trim(),phone:$('#f_phone').value.trim(),photo:ui.tmpPhoto||'',cls:$('#f_cls').value.trim(),note:$('#f_note').value.trim()};
+ let cid=id;
+ if(id){Object.assign(S.children.find(x=>x.id===id),data)}
+ else{cid=uid();S.children.push(Object.assign({id:cid,created:today()},data))}
+ touch('c|'+cid);save();closeModal();render();toast('محفوظ ہو گیا');
+ if(next)childForm();
+}
+function deleteChild(id){
+ S.lessons.filter(l=>l.childId===id).forEach(l=>touch('l|'+l.id,{del:1}));
+ touch('c|'+id,{del:1});
+ S.children=S.children.filter(c=>c.id!==id);
+ S.lessons=S.lessons.filter(l=>l.childId!==id);
+ ['prayers','quran'].forEach(k=>{for(const d in S[k])for(const s in S[k][d])delete S[k][d][s][id]});
+ save();
+}
+
+/* ---------- بچے کا انفرادی ریکارڈ ---------- */
+function viewChild(){
+ const c=S.children.find(x=>x.id===ui.childId);
+ if(!c){ui.tab='children';return viewChildren()}
+ const cr=ui.cr,z={p:0,a:0,l:0};
+ const pc=countAll('prayers',cr.from,cr.to)[c.id]||{},qc=countAll('quran',cr.from,cr.to)[c.id]||{};
+ const tb=(kind,m)=>'<div class="tw"><table class="tbl"><tr><th></th><th>حاضر</th><th>غیر حاضر</th><th>رخصت</th></tr>'+
+  SL(kind).map(s=>{const x=m[s[0]]||z;return '<tr><td class="l">'+s[1]+'</td><td>'+x.p+'</td><td>'+x.a+'</td><td>'+x.l+'</td></tr>'}).join('')+'</table></div>';
+ const ls=S.lessons.filter(l=>l.childId===c.id).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+ return '<div class="card noprint"><button class="btn sm gray" data-act="back">‹ واپس</button></div>'+
+ '<div class="card info"><div class="flex">'+avatar(c,true)+'<h2>'+esc(c.name)+(c.muted?' <span class="tag">میوٹ</span>':'')+'</h2></div>'+
+ '<p>والد کا نام: <b>'+esc(c.father||'—')+'</b></p>'+(c.phone?'<p>والد کا فون: <a class="tel" dir="ltr" href="tel:'+esc(c.phone.replace(/[^0-9+]/g,''))+'">'+esc(c.phone)+'</a></p>':'')+'<p>عمر / جماعت: <b>'+esc(c.cls||'—')+'</b></p>'+(c.note?'<p>نوٹ: '+esc(c.note)+'</p>':'')+
+ '<p class="mu">اندراج: '+(c.created?fmt(c.created):'—')+'</p>'+
+ '<div class="btns noprint"><button class="btn sm" data-act="editchild" data-id="'+c.id+'">درستی</button><button class="btn sm '+(c.muted?'':'gray')+'" data-act="mute" data-id="'+c.id+'">'+(c.muted?'🔊 دوبارہ فعال کریں':'🔇 میوٹ کریں (ریکارڈ رہے گا)')+'</button><button class="btn sm red" data-act="delchild" data-id="'+c.id+'">🗑 مستقل حذف</button></div></div>'+
+ '<div class="card noprint"><h2>👨 والد سے رابطہ</h2><p class="mu">والد: '+esc(c.father||'—')+(c.phone?' • <a class="tel" dir="ltr" href="tel:'+esc(c.phone.replace(/[^0-9+]/g,''))+'">'+esc(c.phone)+'</a>':' • فون نمبر درج نہیں')+'</p><div class="btns">'+REASONS.slice(0,3).map(r=>'<button class="btn sm gray" data-act="contact" data-id="'+c.id+'" data-v="'+r[0]+'">'+r[1]+'</button>').join('')+'<button class="btn sm" data-act="contact" data-id="'+c.id+'" data-v="other">📞 / 💬 رابطہ</button></div></div>'+
+ '<div class="card"><h2>🏆 ماہانہ پوزیشن — '+monLabel(ui.cmon||curYM())+'</h2>'+monthPick('cm',ui.cmon||curYM())+monthCard(c,ui.cmon||curYM())+'<div class="btns noprint"><button class="btn sm" data-act="contact" data-id="'+c.id+'" data-v="monthly" data-x="mon:'+(ui.cmon||curYM())+'">💬 والد کو یہ ماہانہ خلاصہ بھیجیں</button></div></div>'+
+ '<div class="card"><h2>حاضری کا خلاصہ</h2>'+
+ '<div class="datebar noprint"><input type="date" id="c_from" value="'+cr.from+'"><input type="date" id="c_to" value="'+cr.to+'"></div>'+
+ '<p class="mu">'+fmt(cr.from)+' سے '+fmt(cr.to)+' تک</p>'+
+ '<b>نماز</b>'+tb('prayers',pc)+'<br><b>قرآن کلاس</b>'+tb('quran',qc)+'</div>'+
+ '<div class="card"><h2>سبق کی پیش رفت <span class="tag">'+ls.length+'</span></h2>'+
+ '<button class="btn sm noprint" data-act="addlesson" data-id="'+c.id+'">+ سبق درج کریں</button>'+
+ (ls.length?ls.map(l=>'<div class="lrow"><b>'+fmt(l.date)+'</b> <span class="g">'+esc(l.grade||'')+'</span>'+(byName2('l|'+l.id)?' <small class="mu">✍ '+esc(byName2('l|'+l.id))+'</small>':'')+'<br>'+
+  (l.sabaq?'سبق: '+esc(l.sabaq)+'<br>':'')+(l.sabqi?'سبقی: '+esc(l.sabqi)+'<br>':'')+(l.manzil?'منزل: '+esc(l.manzil)+'<br>':'')+(l.note?'<small class="mu">'+esc(l.note)+'</small><br>':'')+
+  '<span class="noprint"><button class="btn sm gray" data-act="editlesson" data-id="'+l.id+'">درستی</button> <button class="btn sm gray" data-act="dellesson" data-id="'+l.id+'">حذف</button></span></div>').join(''):'<p class="mu">ابھی کوئی سبق درج نہیں۔</p>')+
+ '</div>';
+}
+
+/* ---------- سبق ---------- */
+function viewLessons(){
+ return '<div class="card"><h2>سبق کی تعلیمی پیش رفت</h2><p class="mu">بچے کے آگے "+ سبق" دبا کر آج کا سبق، سبقی اور منزل درج کریں۔</p><input id="q" class="search" placeholder="نام سے تلاش کریں" value="'+esc(ui.q)+'"></div><div id="list"></div>';
+}
+function listLessons(){
+ const k=kids();
+ if(!act().length)return '<div class="card empty">پہلے "بچے" ٹیب میں بچے شامل کریں۔</div>';
+ if(!k.length)return '<div class="card empty">کوئی بچہ نہیں ملا</div>';
+ const last={};
+ S.lessons.forEach(l=>{const b=last[l.childId];if(!b||l.date>b.date||(l.date===b.date&&l.id>b.id))last[l.childId]=l});
+ return k.map(c=>{
+  const l=last[c.id];
+  return '<div class="card"><div class="crow" data-act="open" data-id="'+c.id+'"><div><b>'+esc(c.name)+'</b><small>'+(l?'آخری: '+fmt(l.date)+(l.sabaq?' — '+esc(l.sabaq):''):'ابھی کوئی سبق درج نہیں')+'</small></div><span class="go">‹</span></div>'+
+  '<div class="cbtns"><button class="btn sm" data-act="addlesson" data-id="'+c.id+'">+ سبق</button><button class="btn sm gray" data-act="contact" data-id="'+c.id+'" data-v="lesson">📞 والد کو بتائیں</button></div></div>';
+ }).join('');
+}
+function lessonForm(lid,childId){
+ const l=lid?S.lessons.find(x=>x.id===lid):{childId:childId,date:today(),grade:'اچھا'};
+ const c=S.children.find(x=>x.id===l.childId);
+ openModal('<h3>سبق کا اندراج — '+esc(c?c.name:'')+'</h3>'+
+ '<label>تاریخ</label><input type="date" id="l_date" value="'+l.date+'">'+
+ '<label>سبق (نیا)</label><input id="l_sabaq" value="'+esc(l.sabaq)+'" placeholder="مثلاً پارہ 1، صفحہ 5">'+
+ '<label>سبقی</label><input id="l_sabqi" value="'+esc(l.sabqi)+'">'+
+ '<label>منزل</label><input id="l_manzil" value="'+esc(l.manzil)+'">'+
+ '<label>درجہ</label><select id="l_grade">'+GRADES.map(g=>'<option'+(g===l.grade?' selected':'')+'>'+g+'</option>').join('')+'</select>'+
+ '<label>نوٹ</label><textarea id="l_note">'+esc(l.note)+'</textarea>'+
+ '<div class="btns"><button class="btn" data-act="savelesson" data-id="'+(lid||'')+'" data-v="'+l.childId+'">محفوظ کریں</button><button class="btn gray" data-act="close">منسوخ</button></div>');
+}
+function saveLesson(lid,childId){
+ const d={date:$('#l_date').value||today(),sabaq:$('#l_sabaq').value.trim(),sabqi:$('#l_sabqi').value.trim(),manzil:$('#l_manzil').value.trim(),grade:$('#l_grade').value,note:$('#l_note').value.trim()};
+ if(!d.sabaq&&!d.sabqi&&!d.manzil){toast('سبق، سبقی یا منزل میں سے کم از کم ایک لکھیں');return}
+ let nid=lid;
+ if(lid)Object.assign(S.lessons.find(x=>x.id===lid),d);
+ else{nid=uid();S.lessons.push(Object.assign({id:nid,childId:childId},d))}
+ touch('l|'+nid);save();closeModal();render();toast('سبق محفوظ ہو گیا');
+}
+
+/* ---------- ماہانہ پوزیشن اور ماہانہ رپورٹ ---------- */
+const MONTHS=['جنوری','فروری','مارچ','اپریل','مئی','جون','جولائی','اگست','ستمبر','اکتوبر','نومبر','دسمبر'];
+const GSC={'عمدہ':100,'اچھا':75,'متوسط':50,'کمزور':25};
+const curYM=()=>today().slice(0,7);
+const monLabel=ym=>MONTHS[+ym.slice(5,7)-1]+' '+ym.slice(0,4);
+function monRange(ym){const y=+ym.slice(0,4),m=+ym.slice(5,7);return [ym+'-01',ym+'-'+pad(new Date(y,m,0).getDate())]}
+const addMon=(ym,n)=>{const d=new Date(+ym.slice(0,4),+ym.slice(5,7)-1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)};
+function sumSlots(m){let P=0,A=0,L=0;for(const s in m){P+=m[s].p;A+=m[s].a;L+=m[s].l}return {P:P,A:A,L:L}}
+const pct=(P,A)=>P+A?Math.round(P*1000/(P+A))/10:null;
+function monthStats(ym){
+ const rg=monRange(ym),from=rg[0],to=rg[1];
+ const pc=countAll('prayers',from,to),qc=countAll('quran',from,to);
+ let rows=S.children.filter(inScope).map(c=>{
+  const p=sumSlots(pc[c.id]||{}),q=sumSlots(qc[c.id]||{});
+  const ls=S.lessons.filter(l=>l.childId===c.id&&l.date>=from&&l.date<=to&&GSC[l.grade]!==undefined);
+  const lAvg=ls.length?Math.round(ls.reduce((a,l)=>a+GSC[l.grade],0)/ls.length*10)/10:null;
+  const lAll=S.lessons.filter(l=>l.childId===c.id&&l.date>=from&&l.date<=to).length;
+  const pp=pct(p.P,p.A),qp=pct(q.P,q.A);
+  const parts=[[pp,.4],[qp,.3],[lAvg,.3]].filter(x=>x[0]!==null);
+  const w=parts.reduce((a,x)=>a+x[1],0);
+  const score=(w&&(pp!==null||qp!==null))?Math.round(parts.reduce((a,x)=>a+x[0]*x[1],0)/w*10)/10:null;
+  return {c:c,p:p,q:q,pp:pp,qp:qp,lN:lAll,lAvg:lAvg,score:score,has:(p.P+p.A+p.L+q.P+q.A+q.L+lAll)>0};
+ }).filter(r=>!r.c.muted||r.has);
+ rows.sort((a,b)=>(b.score===null?-1:b.score)-(a.score===null?-1:a.score)||a.c.name.localeCompare(b.c.name,'ur'));
+ rows.forEach(r=>{r.pos=r.score===null?null:1+rows.filter(x=>x.score!==null&&x.score>r.score).length});
+ return {ym:ym,from:from,to:to,rows:rows,ranked:rows.filter(r=>r.score!==null).length};
+}
+const fp=v=>v===null?'—':v+'%';
+const MEDAL=['🥇','🥈','🥉'];
+const posTxt=r=>r.pos===null?'—':(r.pos<=3?MEDAL[r.pos-1]+' ':'')+r.pos;
+function monthPick(id,ym){
+ const y0=+ym.slice(0,4),cy=new Date().getFullYear(),ys=[];
+ let mn=cy-2;Object.keys(S.prayers).concat(Object.keys(S.quran)).forEach(d=>{const y=+d.slice(0,4);if(y<mn)mn=y});
+ for(let y=Math.min(mn,y0);y<=cy+1;y++)ys.push(y);
+ return '<div class="datebar"><button class="btn sm gray" data-act="mprev" data-id="'+id+'">‹</button><select id="'+id+'_m">'+MONTHS.map((m,i)=>'<option value="'+pad(i+1)+'"'+(+ym.slice(5,7)===i+1?' selected':'')+'>'+m+'</option>').join('')+'</select><select id="'+id+'_y">'+ys.map(y=>'<option'+(y===y0?' selected':'')+'>'+y+'</option>').join('')+'</select><button class="btn sm gray" data-act="mnext" data-id="'+id+'">›</button></div>';
+}
+function monthCard(c,ym){
+ const ms=monthStats(ym),r=ms.rows.find(x=>x.c.id===c.id);
+ if(!r)return '<p class="mu">اس ماہ کا ریکارڈ نہیں۔</p>';
+ const hist=[];for(let i=1;i<=5;i++){const m2=addMon(ym,-i),s2=monthStats(m2),r2=s2.rows.find(x=>x.c.id===c.id);if(r2&&r2.score!==null)hist.push([monLabel(m2),r2.pos+' / '+s2.ranked,fp(r2.score)])}
+ return '<div class="sum"><span class="p">پوزیشن '+(r.pos===null?'—':posTxt(r)+' / '+ms.ranked)+'</span><span>مجموعی '+fp(r.score)+'</span></div>'+
+  tableHtml(['','حاضر','غیر حاضر','رخصت','فیصد'],[['نماز',r.p.P,r.p.A,r.p.L,fp(r.pp)],['قرآن کلاس',r.q.P,r.q.A,r.q.L,fp(r.qp)],['سبق ('+r.lN+' اندراج)','','','',r.lAvg===null?'—':r.lAvg+' / 100']],[0])+
+  (hist.length?'<p class="mu" style="margin-top:8px">پچھلے مہینے</p>'+tableHtml(['ماہ','پوزیشن','مجموعی'],hist,[0]):'');
+}
+function viewMonthly(){
+ const ym=ui.mon||curYM(),ms=monthStats(ym);
+ const top=ms.rows.filter(r=>r.pos!==null&&r.pos<=3);
+ return '<div class="card"><h2>🏆 ماہانہ پوزیشن</h2>'+monthPick('mv',ym)+
+ '<p class="mu" style="margin-top:6px">پوزیشن خودکار بنتی ہے: نماز حاضری 40٪، قرآن کلاس حاضری 30٪، سبق کا درجہ 30٪ (عمدہ 100، اچھا 75، متوسط 50، کمزور 25)۔ رخصت کو حاضری کے شمار میں نہیں گنا جاتا۔ جس چیز کا ریکارڈ نہ ہو وہ حساب سے باہر رہتی ہے۔ جس بچے کی اس ماہ نماز یا قرآن کلاس کی (رخصت کے علاوہ) کوئی حاضری درج نہ ہو، اسے پوزیشن نہیں دی جاتی۔</p>'+
+ '<div class="btns"><button class="btn sm" data-act="monrep">📄 اس ماہ کی پوری رپورٹ</button><button class="btn sm" data-act="monlist">📨 والدین کو ماہانہ پیغام</button></div></div>'+
+ (top.length?'<div class="card"><h2>سر فہرست بچے</h2>'+top.map(r=>'<div class="crow li" data-act="open" data-id="'+r.c.id+'"><span style="font-size:26px">'+MEDAL[r.pos-1]+'</span>'+avatar(r.c,false,true)+'<div style="flex:1"><b>'+esc(r.c.name)+'</b><small>'+esc(r.c.father?'والد: '+r.c.father:'')+'</small></div><b>'+fp(r.score)+'</b></div>').join('')+'</div>':'')+
+ '<div class="card clist"><h2 style="padding:10px 12px 0">تمام بچے — '+monLabel(ym)+'</h2>'+
+ (ms.rows.length?'<div class="tw"><table class="tbl"><tr><th>پوزیشن</th><th>نام</th><th>نماز</th><th>قرآن</th><th>سبق</th><th>مجموعی</th></tr>'+
+  ms.rows.map(r=>'<tr data-act="open" data-id="'+r.c.id+'" style="cursor:pointer"><td>'+posTxt(r)+'</td><td class="l">'+esc(r.c.name)+(r.c.muted?' 🔇':'')+'</td><td>'+fp(r.pp)+'</td><td>'+fp(r.qp)+'</td><td>'+(r.lAvg===null?'—':r.lAvg)+'</td><td><b>'+fp(r.score)+'</b></td></tr>').join('')+'</table></div>':'<p class="mu" style="padding:10px 12px">کوئی بچہ شامل نہیں۔</p>')+'</div>'+(ui.grp?'':grpSummary(ms));
+}
+function grpSummary(ms){
+ const mg=memGroups(),list=myGroups();
+ if(!list.length)return '';
+ const none=!mg&&ms.rows.some(r=>!r.c.grp);
+ const rows=list.concat(none?['']:[]).map(g=>{const rs=ms.rows.filter(r=>(r.c.grp||'')===g),sc=rs.filter(r=>r.score!==null);return [g||'بغیر کلاس',rs.length,sc.length?fp(Math.round(sc.reduce((a,r)=>a+r.score,0)/sc.length*10)/10):'—']});
+ return '<div class="card"><h2>کلاس وار خلاصہ</h2>'+tableHtml(['کلاس','بچے','اوسط مجموعی'],rows,[0])+'</div>';
+}
+function monthMsg(c,ym){
+ const ms=monthStats(ym),r=ms.rows.find(x=>x.c.id===c.id);
+ const g='السلام علیکم! '+(c.father?c.father+' صاحب، ':'');
+ if(!r||!r.has)return g+c.name+' کی '+monLabel(ym)+' کی کوئی حاضری درج نہیں۔';
+ return g+c.name+' کی '+monLabel(ym)+' کی رپورٹ:\nنماز حاضری: '+fp(r.pp)+' ('+r.p.P+' حاضر، '+r.p.A+' غیر حاضر، '+r.p.L+' رخصت)\nقرآن کلاس: '+fp(r.qp)+' ('+r.q.P+' حاضر، '+r.q.A+' غیر حاضر، '+r.q.L+' رخصت)\nسبق کا اوسط: '+(r.lAvg===null?'—':r.lAvg+' / 100')+'\n'+(r.pos!==null?'کلاس میں پوزیشن: '+r.pos+' / '+ms.ranked+'\n':'')+'جزاک اللہ خیراً۔';
+}
+function monthListModal(ym){
+ ui.ctBack=ym;
+ const L=kidsAll().filter(c=>!c.muted);
+ openModal('<h3>📨 والدین کو ماہانہ پیغام — '+monLabel(ym)+'</h3><p class="mu">ہر بچے کے آگے 💬 دبائیں، پیغام تیار کھلے گا۔ بھیجے گئے پر ✔ لگ جاتا ہے۔</p>'+
+  (L.length?L.map(c=>'<div class="vrow"><span>'+(lsGet('aqsa_ms_'+ym+'_'+c.id)?'✔ ':'')+'<b>'+esc(c.name)+'</b>'+(c.phone?'':' <small class="mu">(نمبر نہیں)</small>')+'</span><button class="btn sm" data-act="monc" data-id="'+c.id+'" data-v="'+ym+'">💬</button></div>').join(''):'<p class="empty">کوئی بچہ نہیں</p>')+
+  '<div class="btns"><button class="btn gray" data-act="close">بند کریں</button></div>');
+}
+function monthReport(ym){
+ const ms=monthStats(ym);
+ const head=['پوزیشن','نام','والد کا نام','نماز حاضر','نماز غیر حاضر','نماز رخصت','نماز %','قرآن حاضر','قرآن غیر حاضر','قرآن رخصت','قرآن %','سبق اندراج','سبق اوسط','مجموعی %'];
+ const rows=ms.rows.map(r=>[r.pos===null?'—':r.pos,r.c.name+(r.c.muted?' (میوٹ)':''),r.c.father||'',r.p.P,r.p.A,r.p.L,fp(r.pp),r.q.P,r.q.A,r.q.L,fp(r.qp),r.lN,r.lAvg===null?'—':r.lAvg,fp(r.score)]);
+ return {title:'ماہانہ رپورٹ — '+monLabel(ym),from:ms.from,to:ms.to,head:head,rows:rows,left:[1,2],ms:ms};
+}
+
+/* ---------- رپورٹ ---------- */
+const SLB={p:'حاضر',a:'غیر حاضر',l:'رخصت'};
+function range(){let f=ui.rep.from,t=ui.rep.to;if(f>t){const x=f;f=t;t=x}return [f,t]}
+const nmTag=c=>c.name+(c.muted?' (میوٹ)':'');
+function dayRows(c,kind,from,to){
+ const slots=SL(kind),out=[];
+ Object.keys(S[kind]).sort().forEach(d=>{
+  if(d<from||d>to||isOff(kind,d))return;
+  const day=S[kind][d];let any=false;
+  const cells=slots.map(s=>{const v=day[s[0]]&&day[s[0]][c.id];if(v)any=true;return v?SLB[v]:'—'});
+  if(any)out.push([fmt(d)].concat(cells));
+ });
+ return out;
+}
+function totalsRow(c,kind,from,to){
+ const m=countAll(kind,from,to)[c.id]||{};
+ return SL(kind).map(s=>{const x=m[s[0]]||{p:0,a:0,l:0};return x.p+' / '+x.a+' / '+x.l});
+}
+function tableHtml(head,rows,left,foot){
+ return '<div class="tw"><table class="tbl"><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+
+ rows.map(r=>'<tr>'+r.map((v,i)=>'<td'+(left&&left.indexOf(i)>=0?' class="l"':'')+'>'+esc(v)+'</td>').join('')+'</tr>').join('')+
+ (foot?'<tr>'+foot.map(v=>'<th>'+esc(v)+'</th>').join('')+'</tr>':'')+'</tbody></table></div>';
+}
+function childSection(c,from,to){
+ let o='<div class="flex">'+avatar(c,true)+'<div class="info"><h2 style="margin:0">'+esc(nmTag(c))+'</h2><p>والد: <b>'+esc(c.father||'—')+'</b>'+(c.phone?' • فون: <span dir="ltr">'+esc(c.phone)+'</span>':'')+' • '+esc(c.cls||'—')+'</p></div></div>';
+ o+='<p class="mu">'+fmt(from)+' سے '+fmt(to)+' تک — ہر خانے میں: حاضر / غیر حاضر / رخصت</p>';
+ [['prayers','نماز حاضری'],['quran','قرآن کلاس حاضری']].forEach(k=>{
+  const rows=dayRows(c,k[0],from,to);
+  o+='<h3 style="margin:10px 0 4px">'+k[1]+'</h3>'+(rows.length?tableHtml(['تاریخ'].concat(SL(k[0]).map(s=>s[1])),rows,[],['کل'].concat(totalsRow(c,k[0],from,to))):'<p class="mu">اس مدت میں کوئی ریکارڈ نہیں</p>');
+ });
+ const ls=S.lessons.filter(l=>l.childId===c.id&&l.date>=from&&l.date<=to).sort((a,b)=>a.date.localeCompare(b.date));
+ o+='<h3 style="margin:10px 0 4px">سبق کی پیش رفت</h3>'+(ls.length?tableHtml(['تاریخ','سبق','سبقی','منزل','درجہ','نوٹ'],ls.map(l=>[fmt(l.date),l.sabaq||'',l.sabqi||'',l.manzil||'',l.grade||'',l.note||'']),[1,2,3,5]):'<p class="mu">اس مدت میں کوئی سبق درج نہیں</p>');
+ return o;
+}
+function buildReport(){
+ const r=ui.rep,rg=range(),from=rg[0],to=rg[1];
+ if(r.kind==='monthly'||r.kind==='monthlyeach')return monthReport(r.month);
+ let list=kidsAll();const one=r.child?S.children.find(c=>c.id===r.child):null;
+ if(r.kind==='lessons'){
+  const nm={};S.children.filter(inScope).forEach(c=>nm[c.id]=c);
+  const rows=S.lessons.filter(l=>l.date>=from&&l.date<=to&&nm[l.childId]&&(!r.child||l.childId===r.child))
+   .sort((a,b)=>a.date.localeCompare(b.date)||nm[a.childId].name.localeCompare(nm[b.childId].name,'ur'))
+   .map((l,i)=>[i+1,fmt(l.date),nmTag(nm[l.childId]),nm[l.childId].father||'',l.sabaq||'',l.sabqi||'',l.manzil||'',l.grade||'',l.note||'']);
+  return {title:'سبق کی پیش رفت رپورٹ'+(one?' — '+one.name:''),from:from,to:to,head:['نمبر','تاریخ','نام','والد کا نام','سبق','سبقی','منزل','درجہ','نوٹ'],rows:rows,left:[2,3,4,5,6,8]};
+ }
+ if(r.kind==='full'||r.kind==='each'){
+  // CSV کے لیے: ہر بچے کی روزانہ حاضری ایک ہی جدول میں
+  const L=r.kind==='each'?list:(one?[one]:[]);
+  const head=['نام','والد کا نام','والد کا فون','تاریخ'].concat(PRAYERS.map(x=>x[1]),SESSIONS.map(x=>'قرآن '+x[1]));
+  const rows=[];
+  L.forEach(c=>{
+   const ds={};
+   Object.keys(S.prayers).forEach(d=>{if(d>=from&&d<=to)ds[d]=1});Object.keys(S.quran).forEach(d=>{if(d>=from&&d<=to)ds[d]=1});
+   Object.keys(ds).sort().forEach(d=>{
+    const g=(k,s)=>{const v=S[k][d]&&S[k][d][s]&&S[k][d][s][c.id];return v?SLB[v]:''};
+    const cells=PRAYERS.map(x=>g('prayers',x[0])).concat(SESSIONS.map(x=>g('quran',x[0])));
+    if(cells.some(Boolean))rows.push([nmTag(c),c.father||'',c.phone||'',d].concat(cells));
+   });
+  });
+  return {title:r.kind==='each'?'ہر بچے کی الگ رپورٹ':'بچے کی مکمل رپورٹ',from:from,to:to,head:head,rows:rows,left:[0,1],custom:true,list:L};
+ }
+ const kind=r.kind,slots=SL(kind),cnt=countAll(kind,from,to);
+ if(one){
+  const rows=dayRows(one,kind,from,to).map((x,i)=>[i+1].concat(x));
+  const t=totalsRow(one,kind,from,to);
+  return {title:(kind==='prayers'?'نماز حاضری':'قرآن کلاس حاضری')+' — '+one.name,from:from,to:to,head:['نمبر','تاریخ'].concat(slots.map(s=>s[1])),rows:rows,left:[],foot:['','کل (حاضر/غیر/رخصت)'].concat(t)};
+ }
+ const ph=list.some(c=>c.phone);
+ const head=['نمبر','نام','والد کا نام'].concat(ph?['والد کا فون']:[],['عمر/جماعت'],slots.map(s=>s[1]+' حاضر'),['کل حاضر','غیر حاضر','رخصت','حاضری فیصد']);
+ const rows=list.map((c,i)=>{
+  const m=cnt[c.id]||{};let P=0,A=0,L=0;
+  const per=slots.map(s=>{const x=m[s[0]]||{p:0,a:0,l:0};P+=x.p;A+=x.a;L+=x.l;return x.p});
+  const t=P+A+L;
+  return [i+1,nmTag(c),c.father||''].concat(ph?[c.phone||'']:[],[c.cls||'']).concat(per,[P,A,L,t?Math.round(P*100/t)+'%':'—']);
+ });
+ return {title:(kind==='prayers'?'نماز حاضری رپورٹ':'قرآن کلاس حاضری رپورٹ')+' — سب بچے',from:from,to:to,head:head,rows:rows,left:ph?[1,2,3,4]:[1,2,3]};
+}
+function viewReport(){
+ const r=ui.rep,R=buildReport();if(ui.grp&&ui.grp!=='__none')R.title+=' — کلاس: '+ui.grp;
+ const needOne=r.kind==='full'&&!r.child;
+ let body;
+ if(r.kind==='monthlyeach'){
+  const ms=R.ms;
+  body=ms.rows.length?ms.rows.map((x,i)=>'<div class="'+(i<ms.rows.length-1?'brk':'')+'"><div class="pt">جامع مسجد اقصیٰ — ماہانہ رپورٹ</div><h2 style="margin:4px 0">'+monLabel(ms.ym)+'</h2>'+childSection(x.c,ms.from,ms.to)+'<h3 style="margin:10px 0 4px">ماہانہ پوزیشن</h3>'+monthCard(x.c,ms.ym)+(i<ms.rows.length-1?'<hr class="noprint">':'')+'</div>').join(''):'<p class="empty">کوئی بچہ نہیں ملا۔</p>';
+ }else if(r.kind==='each'||r.kind==='full'){
+  body=needOne?'<p class="empty">اوپر سے بچہ منتخب کریں۔</p>':
+   (R.list.length?R.list.map((c,i)=>'<div class="'+(i<R.list.length-1?'brk':'')+'"><div class="pt">جامع مسجد اقصیٰ</div>'+childSection(c,R.from,R.to)+(i<R.list.length-1?'<hr class="noprint">':'')+'</div>').join(''):'<p class="empty">کوئی بچہ نہیں ملا۔</p>');
+ }else{
+  body='<div class="pt">جامع مسجد اقصیٰ</div><h2>'+esc(R.title)+'</h2><p class="mu">'+fmt(R.from)+' سے '+fmt(R.to)+' تک</p>'+
+   (R.rows.length?tableHtml(R.head,R.rows,R.left,R.foot):'<p class="empty">اس مدت میں کوئی ریکارڈ نہیں ملا۔</p>');
+ }
+ return '<div class="card noprint"><h2>رپورٹ</h2>'+
+ '<label>رپورٹ کی قسم</label><select id="r_kind">'+[['prayers','نماز حاضری'],['quran','قرآن کلاس حاضری'],['lessons','سبق کی پیش رفت'],['monthly','ماہانہ رپورٹ — سب بچے (پوزیشن کے ساتھ)'],['monthlyeach','ماہانہ رپورٹ — ہر بچے کی الگ (ہر ایک نئے صفحے پر)'],['full','ایک بچے کی مکمل رپورٹ'],['each','ہر بچے کی الگ رپورٹ (ہر ایک نئے صفحے پر)']].map(x=>'<option value="'+x[0]+'"'+(r.kind===x[0]?' selected':'')+'>'+x[1]+'</option>').join('')+'</select>'+
+ (r.kind==='monthly'||r.kind==='monthlyeach'?'<label>ماہ</label>'+monthPick('rp',r.month):'<label>تاریخ سے</label><input type="date" id="r_from" value="'+r.from+'"><label>تاریخ تک</label><input type="date" id="r_to" value="'+r.to+'">')+
+ (r.kind==='each'||r.kind==='monthly'||r.kind==='monthlyeach'?'':'<label>بچہ</label><select id="r_child"><option value="">'+(r.kind==='full'?'— منتخب کریں —':'سب بچے اکٹھی رپورٹ')+'</option>'+kidsAll().map(c=>'<option value="'+c.id+'"'+(r.child===c.id?' selected':'')+'>'+esc(nmTag(c))+'</option>').join('')+'</select>')+
+ '<div class="btns"><button class="btn" data-act="print">🖨 پرنٹ / PDF</button><button class="btn" data-act="csv">⬇ CSV فائل</button></div></div>'+
+ '<div class="card report">'+body+'</div>';
+}
+function download(name,type,text){
+ const b=new Blob([text],{type:type}),a=document.createElement('a');
+ a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+}
+function exportCSV(){
+ const R=buildReport();
+ if(!R.rows.length){toast('اس مدت میں کوئی ریکارڈ نہیں');return}
+ const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+ const csv='\ufeff'+[R.head].concat(R.rows,R.foot?[R.foot]:[]).map(r=>r.map(q).join(',')).join('\r\n');
+ download('aqsa-'+ui.rep.kind+'-'+R.from+'_'+R.to+'.csv','text/csv;charset=utf-8',csv);
+ toast('CSV فائل تیار ہو گئی');
+}
+
+/* ---------- بیک اپ ---------- */
+const getLB=()=>{try{return localStorage.getItem('aqsa_last_backup')}catch(e){return null}};
+function viewBackup(){
+ return viewSync()+viewBackup0();
+}
+function viewBackup0(){
+ const lb=getLB(),dc=Object.keys(S.prayers).length,qc=Object.keys(S.quran).length;
+ return '<div class="card"><h2>ڈیٹا بیک اپ</h2>'+
+ '<p>بچے: <b>'+S.children.length+'</b> • نماز کے دن: <b>'+dc+'</b> • قرآن کلاس کے دن: <b>'+qc+'</b> • سبق کے اندراج: <b>'+S.lessons.length+'</b></p>'+
+ '<p class="mu">آخری بیک اپ: '+(lb?fmt(lb):'ابھی تک نہیں لیا')+'</p>'+
+ '<button class="btn" data-act="bkshare" style="width:100%;margin-bottom:8px">📤 بیک اپ شیئر کریں (واٹس ایپ / گوگل ڈرائیو)</button><button class="btn gray" data-act="backup" style="width:100%">⬇ ڈیٹا بیک اپ ڈاؤن لوڈ کریں</button>'+
+ '<p class="mu" style="margin-top:8px">فون بدلنے، ایپ ان انسٹال کرنے یا فون ری سیٹ سے پہلے بیک اپ ضرور لیں، اور فائل کسی محفوظ جگہ (کمپیوٹر / واٹس ایپ / گوگل ڈرائیو) پر رکھ لیں۔</p></div>'+
+ '<div class="card"><h2>بیک اپ بحال کریں</h2><p class="mu">بحال کرنے سے موجودہ ڈیٹا بیک اپ والے ڈیٹا سے بدل جائے گا۔ پہلے موجودہ ڈیٹا کا بیک اپ لے لیں۔</p>'+
+ '<button class="btn gray" data-act="restore" style="width:100%">⬆ بیک اپ فائل منتخب کریں</button><input type="file" id="rf" accept=".json,application/json" style="display:none"></div>'+
+ '<div class="card"><p class="mu">اگر بول کر حاضری میں کوئی نام غلط یاد ہو گیا ہو تو:</p><button class="btn sm gray" data-act="alclr">آواز کے یاد کیے نام صاف کریں</button></div>';
+}
+function doBackup(){
+ const o={app:'aqsa-attendance',version:1,date:new Date().toISOString(),data:S};
+ download('aqsa-backup-'+today()+'.json','application/json',JSON.stringify(o));
+ try{localStorage.setItem('aqsa_last_backup',today())}catch(e){}
+ toast('بیک اپ فائل تیار ہو گئی');setTimeout(render,300);
+}
+async function shareBackup(){
+ const o={app:'aqsa-attendance',version:1,date:new Date().toISOString(),data:S},name='aqsa-backup-'+today()+'.json';
+ try{
+  const f=new File([JSON.stringify(o)],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){
+   await navigator.share({files:[f],title:'جامع مسجد اقصیٰ بیک اپ',text:'حاضری ایپ کا بیک اپ'});
+   lsSet('aqsa_last_backup',today());toast('بیک اپ شیئر ہو گیا');render();return;
+  }
+ }catch(e){if(e&&e.name==='AbortError')return}
+ doBackup();
+}
+function restoreFile(f,inp){
+ if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{
+  try{
+   const j=JSON.parse(r.result),d=j.data||j;
+   if(!Array.isArray(d.children)||typeof d.prayers!=='object'||d.prayers===null)throw 0;
+   confirmBox('اس بیک اپ میں '+d.children.length+' بچے ہیں۔ بحال کرنے سے موجودہ تمام ڈیٹا ختم ہو کر اس بیک اپ سے بدل جائے گا۔ کیا بحال کریں؟',()=>{
+    S={children:d.children,prayers:d.prayers||{},quran:d.quran||{},lessons:Array.isArray(d.lessons)?d.lessons:[],mod:0,meta:{},aliases:d.aliases||{},holidays:d.holidays||{},settings:d.settings||{}};
+    ensureMeta(true);save();clearTimeout(saveT);doSave();ui.tab='prayers';ui.q='';render();toast('بیک اپ بحال ہو گیا');
+   },'ہاں، بحال کریں');
+  }catch(e){toast('یہ درست بیک اپ فائل نہیں ہے')}
+  if(inp)inp.value='';
+ };
+ r.readAsText(f);
+}
+
+
+/* ---------- مشترکہ آن لائن سنک (Firebase Realtime Database REST) ---------- */
+/* مالک: ایپ عام کرنے سے پہلے یہاں اپنا Firebase پتہ اور API Key ایک بار لکھ دیں، پھر صارفین کو کچھ لکھنا نہیں پڑے گا */
+const DEFAULT_CFG={url:'',apiKey:''};
+const ROLES=['امام','استاد','خادم','مؤذن','صدر','جنرل سیکرٹری','خازن'];
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const lsJ=(k,d)=>{try{return JSON.parse(lsGet(k)||'null')||d}catch(e){return d}};
+function cfg(){const c=Object.assign({},DEFAULT_CFG,lsJ('aqsa_sync',{}));return c.url?c:null}
+function baseUrl(c){let u=c.url.trim().replace(/\/+$/,'');if(!/^https?:\/\//.test(u))u='https://'+u;return u}
+const guser=()=>lsJ('aqsa_user',null);
+const prof=()=>lsJ('aqsa_profile',{});
+const mem=()=>lsJ('aqsa_mem',{});
+const SY={busy:false,msg:'',t:null};
+
+/* ہر اندراج کے ساتھ: کس نے، کب */
+function who(){const u=guser()||{},p=prof();return {by:u.uid||'',n:p.name||u.name||u.email||''}}
+function touch(key,extra){S.meta[key]=Object.assign({u:Date.now()},who(),extra||{})}
+const kA=(kind,d,slot,id)=>(kind==='prayers'?'p':'q')+'|'+d+'|'+slot+'|'+id;
+function ensureMeta(force){
+ if(force)S.meta={};
+ S.children.forEach(c=>{if(!S.meta['c|'+c.id])touch('c|'+c.id)});
+ S.lessons.forEach(l=>{if(!S.meta['l|'+l.id])touch('l|'+l.id)});
+ Object.keys(S.holidays).forEach(k=>{if(!S.meta['h|'+k])touch('h|'+k)});
+ Object.keys(S.settings).forEach(k=>{if(!S.meta['s|'+k])touch('s|'+k)});
+ [['prayers'],['quran']].forEach(a=>{const kind=a[0];
+  for(const d in S[kind])for(const s in S[kind][d])for(const id in S[kind][d][s]){const k=kA(kind,d,s,id);if(!S.meta[k])touch(k)}});
+}
+function byName2(key){const m=S.meta[key];return m&&m.n?m.n:''}
+
+/* گوگل لاگ اِن */
+const nativeAuth=()=>window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.FirebaseAuthentication;
+let fbAuth=null;
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('انٹرنیٹ سے لاگ اِن کا کوڈ نہیں آ سکا'));document.head.appendChild(s)})}
+async function webAuth(c){
+ if(fbAuth)return fbAuth;
+ if(!c.apiKey)throw new Error('Firebase API Key درج کریں');
+ if(!window.firebase){
+  await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
+  await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');
+ }
+ const pid=(c.url.match(/\/\/([^.\/]+?)(-default-rtdb)?\./)||[])[1]||'';
+ if(!firebase.apps.length)firebase.initializeApp({apiKey:c.apiKey,authDomain:pid+'.firebaseapp.com',projectId:pid});
+ fbAuth=firebase.auth();
+ await new Promise(r=>{const u=fbAuth.onAuthStateChanged(()=>{u();r()})});
+ return fbAuth;
+}
+async function googleSignIn(){
+ const c=cfg();
+ if(!c){toast('آن لائن ڈیٹا بیس کا پتہ درج نہیں');return}
+ if(!navigator.onLine){toast('پہلی بار لاگ اِن کے لیے انٹرنیٹ ضروری ہے');return}
+ if(!nativeAuth()&&location.protocol==='file:'){setSY('✖ فائل کی صورت میں کھلنے پر گوگل لاگ اِن نہیں چلتا — ایپ HTTPS ویب پتے سے کھولیں یا APK استعمال کریں');render();return}
+ try{
+  setSY('⏳ گوگل لاگ اِن…');
+  let u;
+  if(nativeAuth()){const r=await nativeAuth().signInWithGoogle();u=r.user}
+  else{const a=await webAuth(c);const r=await a.signInWithPopup(new firebase.auth.GoogleAuthProvider());u=r.user}
+  const old=guser();
+  lsSet('aqsa_user',JSON.stringify({uid:u.uid,email:u.email||'',name:u.displayName||''}));
+  if(!old||old.uid!==u.uid){lsSet('aqsa_pull','0');lsSet('aqsa_mem','{}')}
+  closeModal();SY.msg='';toast('لاگ اِن ہو گیا');
+  if(!lsGet('aqsa_profile')){ui.tab='profile';ui.q='';render();pushNav()}else render();
+  syncNow(true);
+ }catch(e){setSY('✖ لاگ اِن نہیں ہو سکا: '+(e.message||e));render()}
+}
+async function googleSignOut(){
+ try{if(nativeAuth())await nativeAuth().signOut();else if(fbAuth)await fbAuth.signOut()}catch(e){}
+ try{localStorage.removeItem('aqsa_user');localStorage.removeItem('aqsa_mem')}catch(e){}
+ SY.msg='';toast('لاگ آؤٹ ہو گیا');render();
+}
+async function idToken(c){
+ if(nativeAuth()){const r=await nativeAuth().getIdToken({forceRefresh:false});return r.token}
+ const a=await webAuth(c);
+ if(!a.currentUser)throw new Error('دوبارہ گوگل لاگ اِن کریں');
+ return a.currentUser.getIdToken();
+}
+
+/* اراکین اور اجازت */
+function profBody(){const p=prof(),u=guser()||{};return {name:p.name||u.name||'',father:p.father||'',phone:p.phone||'',email:p.email||u.email||'',role:p.role||'',photo:p.photo||'',u:Date.now()}}
+async function jf(url,opt){
+ const r=await fetch(url,opt);
+ if(r.status===401||r.status===403){const e=new Error('denied');e.denied=true;throw e}
+ if(r.status===400){const t=await r.text();if(/index/i.test(t))throw new Error('Rules میں ".indexOn": ["s"] شامل کریں');throw new Error('سرور خرابی 400')}
+ if(!r.ok)throw new Error('سرور جواب '+r.status);
+ return r.json();
+}
+async function ensureMember(base,tok,uid){
+ const url=base+'/mosque/members/'+encodeURIComponent(uid)+'.json?auth='+encodeURIComponent(tok);
+ let m=null;
+ try{m=await jf(url)}catch(e){if(!e.denied)throw e}
+ if(!m){
+  const body=Object.assign(profBody(),{status:'approved',admin:true,joined:Date.now()});
+  try{m=await jf(url,{method:'PUT',body:JSON.stringify(body)})}
+  catch(e){
+   if(!e.denied)throw e;
+   const b2=Object.assign(profBody(),{status:'pending',joined:Date.now()});
+   m=await jf(url,{method:'PUT',body:JSON.stringify(b2)});
+  }
+ }else if(lsGet('aqsa_pdirty')==='1'){
+  const b=profBody();
+  try{await jf(url,{method:'PATCH',body:JSON.stringify({name:b.name,father:b.father,phone:b.phone,email:b.email,role:b.role,photo:b.photo,u:b.u})});lsSet('aqsa_pdirty','0')}catch(e){}
+ }
+ lsSet('aqsa_mem',JSON.stringify({status:m.status,admin:m.admin===true,groups:grpList(m)}));
+ return m;
+}
+
+/* ریکارڈ بنانا اور لاگو کرنا */
+function recFor(key){
+ const m=S.meta[key],t=key[0],a=key.split('|');let d='';
+ if(!m.del){
+  if(t==='c'){const c=S.children.find(x=>x.id===a[1]);if(!c)return null;d=c}
+  else if(t==='l'){const l=S.lessons.find(x=>x.id===a[1]);if(!l)return null;d=l}
+  else if(t==='h')d=S.holidays[a[1]+'|'+a[2]]||'';
+  else if(t==='s'){d=S.settings[a[1]];if(d===undefined)return null}
+  else d=getStat(t==='p'?'prayers':'quran',a[1],a[2],a[3])||'';
+ }
+ const r={u:m.u,by:m.by||'',n:m.n||'',s:{'.sv':'timestamp'}};
+ if(m.del)r.del=1;else r.d=d;
+ return r;
+}
+function dropChildLocal(id){
+ S.children=S.children.filter(c=>c.id!==id);
+ S.lessons=S.lessons.filter(l=>l.childId!==id);
+ ['prayers','quran'].forEach(k=>{for(const d in S[k])for(const s in S[k][d])delete S[k][d][s][id]});
+}
+function applyRemote(key,rec){
+ if(!rec||typeof rec.u!=='number')return false;
+ const m=S.meta[key];
+ if(m&&m.u>=rec.u)return false;
+ const t=key[0],a=key.split('|');
+ if(t==='c'){
+  if(rec.del)dropChildLocal(a[1]);
+  else if(rec.d&&rec.d.id){const i=S.children.findIndex(x=>x.id===a[1]);if(i>=0)S.children[i]=rec.d;else S.children.push(rec.d)}
+ }else if(t==='l'){
+  const i=S.lessons.findIndex(x=>x.id===a[1]);
+  if(rec.del){if(i>=0)S.lessons.splice(i,1)}
+  else if(rec.d&&rec.d.id){if(i>=0)S.lessons[i]=rec.d;else S.lessons.push(rec.d)}
+ }else if(t==='p'||t==='q'){
+  const kind=t==='p'?'prayers':'quran',d=a[1],s=a[2],id=a[3];
+  if(!S[kind][d])S[kind][d]={};if(!S[kind][d][s])S[kind][d][s]={};
+  if(rec.d)S[kind][d][s][id]=rec.d;else delete S[kind][d][s][id];
+ }else if(t==='h'){
+  const k=a[1]+'|'+a[2];if(rec.d)S.holidays[k]=rec.d;else delete S.holidays[k];
+ }else if(t==='s'){
+  if(rec.d)S.settings[a[1]]=rec.d;else delete S.settings[a[1]];
+ }else return false;
+ S.meta[key]={u:rec.u,by:rec.by||'',n:rec.n||'',pu:rec.u};
+ if(rec.del)S.meta[key].del=1;
+ return true;
+}
+
+function setSY(m){SY.msg=m;const e=$('#syst');if(e)e.textContent=m;const h=$('#hcloud');if(h)h.textContent=m.indexOf('✔')===0?'☁✔':(m.indexOf('✖')===0?'☁✖':(m.indexOf('🔒')===0?'☁🔒':(cfg()&&guser()?'☁':'')))}
+function schedSync(ms){
+ if(!cfg()||!guser())return;
+ clearTimeout(SY.t);SY.t=setTimeout(syncNow,ms==null?4000:ms);
+}
+const dirtyKeys=()=>Object.keys(S.meta).filter(k=>S.meta[k].pu!==S.meta[k].u);
+async function syncNow(manual){
+ const c=cfg(),u=guser();
+ if(!c){if(manual)toast('آن لائن ڈیٹا بیس کا پتہ درج نہیں');return}
+ if(!u){if(manual)toast('پہلے گوگل لاگ اِن کریں');return}
+ if(SY.busy)return;
+ if(!navigator.onLine){setSY('⏳ انٹرنیٹ نہیں — ریکارڈ فون میں محفوظ ہے، آن لائن ہوتے ہی سنک ہوگا');return}
+ SY.busy=true;setSY('⏳ سنک ہو رہا ہے…');
+ try{
+  const base=baseUrl(c),tok=await idToken(c),q='auth='+encodeURIComponent(tok);
+  const m=await ensureMember(base,tok,u.uid);
+  if(m.status!=='approved'){
+   SY.busy=false;
+   setSY(m.status==='blocked'?'🔒 آپ کا اکاؤنٹ بند ہے — منتظم سے رابطہ کریں':'🔒 منظوری کا انتظار — صدر/امام صاحب (منتظم) سے منظور کروائیں');
+   schedSync(60000);if(ui.tab==='backup'||ui.tab==='members')render();return;
+  }
+  // 1) دوسروں کا نیا ریکارڈ لیں
+  const since=+(lsGet('aqsa_pull')||0);
+  const all=await jf(base+'/mosque/rec.json?'+q+(since?'&orderBy=%22s%22&startAt='+since:''));
+  let changed=0,maxS=since;
+  if(all)Object.keys(all).forEach(k=>{const r=all[k];if(r&&r.s>maxS)maxS=r.s;if(applyRemote(k,r))changed++});
+  // 2) اپنا نیا ریکارڈ بھیجیں
+  ensureMeta();
+  const keys=dirtyKeys();let sent=0;
+  for(let i=0;i<keys.length;i+=100){
+   const part=keys.slice(i,i+100),body={},used=[];
+   part.forEach(k=>{const r=recFor(k);if(r){body[k]=r;used.push(k)}else S.meta[k].pu=S.meta[k].u});
+   if(used.length){
+    const snapU={};used.forEach(k=>snapU[k]=S.meta[k].u);
+    await jf(base+'/mosque/rec.json?'+q,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    used.forEach(k=>{if(S.meta[k]&&S.meta[k].u===snapU[k])S.meta[k].pu=snapU[k]});sent+=used.length;
+   }
+  }
+  lsSet('aqsa_pull',String(maxS));
+  await doSave();
+  lsSet('aqsa_last_sync',new Date().toISOString());
+  SY.busy=false;
+  setSY('✔ سب کے ساتھ سنک — '+new Date().toLocaleTimeString('ur-PK',{hour:'2-digit',minute:'2-digit'})+(changed?' • '+changed+' نئے اندراج آئے':'')+(sent?' • '+sent+' بھیجے':''));
+  if(changed&&!document.querySelector('.ov'))render();
+  if(manual)toast('سنک مکمل');
+  if(dirtyKeys().length)schedSync(1500);
+ }catch(e){
+  SY.busy=false;
+  setSY(e.denied?'🔒 اجازت نہیں ملی — منظوری یا Rules چیک کریں':'✖ سنک نہیں ہوا: '+(e.name==='AbortError'?'انٹرنیٹ سست ہے':e.message||'نیٹ ورک خرابی')+' — دوبارہ کوشش ہوگی');
+  schedSync(60000);
+ }
+}
+window.addEventListener('online',()=>schedSync(1000));
+window.addEventListener('offline',()=>setSY('⏳ انٹرنیٹ نہیں — ریکارڈ فون میں محفوظ ہے'));
+setInterval(()=>{if(cfg()&&guser()&&navigator.onLine)schedSync(500)},120000);
+
+/* اکاؤنٹ اور سنک کا خانہ */
+function viewSync(){
+ const c=cfg()||{},u=guser(),ls=lsGet('aqsa_last_sync'),m=mem();
+ const need=!DEFAULT_CFG.url;
+ return (location.protocol==='file:'?'<div class="warn">⚠ ایپ فائل کی صورت میں کھلی ہے — اس طرح گوگل لاگ اِن اور سنک اکثر نہیں چلتے۔ ایپ کو HTTPS ویب پتے سے کھولیں (ساتھ دی گئی ہدایات دیکھیں) یا APK بنائیں۔</div>':'')+'<div class="card"><h2>اکاؤنٹ اور مشترکہ سنک</h2>'+
+ '<p class="mu">ہر صارف اپنے گوگل اکاؤنٹ سے لاگ اِن ہوتا ہے۔ جو بھی حاضری یا اندراج کرے، اس کے نام کے ساتھ فون میں محفوظ ہوتا ہے اور انٹرنیٹ آتے ہی سب کے ساتھ خودکار سنک ہو جاتا ہے۔</p>'+
+ (u?'<div class="guser"><span>✅ <b dir="ltr">'+esc(u.email||u.name)+'</b>'+(m.status?' • '+(m.status==='approved'?(m.admin?'منتظم':'منظور شدہ رکن'):m.status==='blocked'?'بند':'منظوری کا انتظار'):'')+'</span><button class="btn sm gray" data-act="gout">لاگ آؤٹ</button></div>':
+  (c.url?'<div class="btns"><button class="btn" data-act="gsign">🔐 گوگل اکاؤنٹ سے لاگ اِن کریں</button></div>':'<p class="mu" style="color:var(--red)">پہلے نیچے ڈیٹا بیس کا پتہ درج کریں۔</p>'))+
+ '<p id="syst" class="mu" style="margin-top:8px">'+esc(SY.msg||(u?'آخری سنک: '+(ls?new Date(ls).toLocaleString('ur-PK'):'ابھی نہیں ہوا'):'سنک بند ہے (لاگ اِن نہیں)'))+'</p>'+
+ (u?'<div class="btns"><button class="btn gray" data-act="synow">ابھی سنک کریں</button></div>':'')+
+ (need?'<label>Firebase Realtime Database کا پتہ</label><input id="sy_url" dir="ltr" placeholder="https://your-project-default-rtdb.firebaseio.com" value="'+esc(c.url)+'"><label>Firebase API Key</label><input id="sy_api" dir="ltr" value="'+esc(c.apiKey)+'" placeholder="AIza..."><div class="btns"><button class="btn gray" data-act="sysave">پتہ محفوظ کریں</button></div>':'')+
+ '</div>';
+}
+
+/* میری پروفائل */
+function viewProfile(){
+ const p=prof(),u=guser()||{},r=p.role||'';
+ if(ui.tmpPP===undefined||ui.ppFor!==1){ui.tmpPP=p.photo||'';ui.ppFor=1}
+ const custom=r&&ROLES.indexOf(r)<0;
+ return '<div class="card"><h2>🪪 میری پروفائل</h2><p class="mu">تمام خانے اختیاری ہیں۔ یہ معلومات اراکین کی فہرست میں اور آپ کے ہر اندراج کے ساتھ نظر آئیں گی۔</p>'+
+ '<label>تصویر (اختیاری)</label><div class="photo"><span id="p_pv">'+avatar({name:p.name||u.name,photo:ui.tmpPP},true)+'</span><button class="btn sm" data-act="ppcam">📷 کیمرہ</button><button class="btn sm gray" data-act="ppgal">🖼 گیلری</button><button class="btn sm gray" data-act="pprm">ہٹائیں</button><input type="file" id="p_cam" accept="image/*" capture="user" style="display:none"><input type="file" id="p_file" accept="image/*" style="display:none"></div>'+
+ '<label>نام</label><input id="p_name" value="'+esc(p.name||u.name||'')+'">'+
+ '<label>ولدیت (والد کا نام)</label><input id="p_father" value="'+esc(p.father)+'">'+
+ '<label>فون نمبر</label><input id="p_phone" type="tel" dir="ltr" value="'+esc(p.phone)+'" placeholder="03xx-xxxxxxx">'+
+ '<label>ای میل</label><input id="p_email" type="email" dir="ltr" value="'+esc(p.email||u.email||'')+'">'+
+ '<label>عہدہ / حیثیت (اختیاری)</label><div class="chips">'+ROLES.map(x=>'<button class="chip '+(r===x?'on':'')+'" data-act="role" data-v="'+x+'">'+x+'</button>').join('')+'<button class="chip '+(custom?'on':'')+'" data-act="role" data-v="*">دیگر</button></div>'+
+ '<input id="p_role" value="'+esc(r)+'" placeholder="یا اپنا عہدہ خود لکھیں">'+
+ '<div class="btns"><button class="btn" data-act="saveprof">محفوظ کریں</button></div></div>';
+}
+function saveProfile(){
+ const o={name:$('#p_name').value.trim(),father:$('#p_father').value.trim(),phone:$('#p_phone').value.trim(),email:$('#p_email').value.trim(),role:$('#p_role').value.trim(),photo:ui.tmpPP||''};
+ lsSet('aqsa_profile',JSON.stringify(o));lsSet('aqsa_pdirty','1');ui.ppFor=0;
+ toast('پروفائل محفوظ ہو گئی');schedSync(300);
+}
+
+/* اراکین کی فہرست */
+function viewMembers(){
+ return '<div class="card"><h2>👥 اراکین (ٹیم)</h2><p class="mu">جو لوگ اس مسجد کی ایپ استعمال کر رہے ہیں۔ نیا رکن لاگ اِن کرے تو منتظم (پہلا صارف / صدر / امام) اسے یہاں سے منظور کرتا ہے۔</p><div id="memlist" class="mu">لوڈ ہو رہا ہے…</div><div class="btns"><button class="btn gray" data-act="memload">تازہ کریں</button></div></div>';
+}
+async function loadMembers(){
+ const box=$('#memlist');if(!box)return;
+ const c=cfg(),u=guser();
+ if(!c||!u){box.textContent='پہلے گوگل لاگ اِن کریں۔';return}
+ if(!navigator.onLine){box.textContent='اراکین کی فہرست کے لیے انٹرنیٹ چاہیے۔';return}
+ try{
+  const base=baseUrl(c),tok=await idToken(c);
+  const all=await jf(base+'/mosque/members.json?auth='+encodeURIComponent(tok))||{};
+  const meAdmin=mem().admin===true;
+  const ids=Object.keys(all).sort((a,b)=>(all[a].status==='pending'?0:1)-(all[b].status==='pending'?0:1)||(all[a].name||'').localeCompare(all[b].name||'','ur'));
+  box.innerHTML=ids.map(id=>{const m=all[id];
+   const st=m.status==='approved'?(m.admin?'منتظم':'منظور'):m.status==='blocked'?'بند':'⏳ منظوری باقی';
+   return '<div class="row"><div class="flex">'+avatar({name:m.name||m.email,photo:m.photo})+'<div><b>'+esc(m.name||m.email||'بغیر نام')+'</b> <span class="tag">'+esc(st)+'</span>'+(m.role?' <span class="tag">'+esc(m.role)+'</span>':'')+(grpList(m).length?' <span class="tag">🏷 '+esc(grpList(m).join('، '))+'</span>':'')+
+    '<small class="mu" style="display:block">'+(m.father?'ولدیت: '+esc(m.father)+' • ':'')+(m.phone?'<span dir="ltr">'+esc(m.phone)+'</span> • ':'')+'<span dir="ltr">'+esc(m.email||'')+'</span></small></div></div>'+
+    (meAdmin&&id!==u.uid&&m.status==='approved'&&!m.admin?'<div class="flex" style="margin-top:6px"><input id="mg_'+id+'" value="'+esc(grpList(m).join('، '))+'" placeholder="کلاسیں (کاما سے الگ) — خالی = سب بچے"><button class="btn sm" data-act="memgrp" data-id="'+id+'">محفوظ</button></div>':'')+(meAdmin&&id!==u.uid?'<div class="btns">'+(m.status!=='approved'?'<button class="btn sm" data-act="memset" data-id="'+id+'" data-v="approved">منظور کریں</button>':'')+(m.status!=='blocked'?'<button class="btn sm red" data-act="memset" data-id="'+id+'" data-v="blocked">بند کریں</button>':'')+(m.status==='approved'&&!m.admin?'<button class="btn sm gray" data-act="memadmin" data-id="'+id+'" data-v="1">منتظم بنائیں</button>':'')+'</div>':'')+'</div>'}).join('')||'کوئی رکن نہیں';
+ }catch(e){box.textContent=e.denied?'فہرست دیکھنے کی اجازت نہیں (منظوری کا انتظار؟)':'فہرست نہیں آ سکی: '+(e.message||'')}
+}
+async function memPatch(id,patch){
+ try{const c=cfg(),base=baseUrl(c),tok=await idToken(c);
+  await jf(base+'/mosque/members/'+encodeURIComponent(id)+'.json?auth='+encodeURIComponent(tok),{method:'PATCH',body:JSON.stringify(patch)});
+  toast('تبدیلی ہو گئی');loadMembers();
+ }catch(e){toast(e.denied?'صرف منتظم یہ کر سکتا ہے':'نہیں ہو سکا')}
+}
+
+/* پہلی بار خوش آمدید */
+function welcome(){
+ if(!cfg()||guser()||welcome.done)return;welcome.done=true;
+ openModal('<h3>🕌 جامع مسجد اقصیٰ حاضری ایپ</h3><p class="cm">اپنے گوگل اکاؤنٹ سے لاگ اِن کریں تاکہ آپ کا ہر اندراج آپ کے نام سے محفوظ ہو اور باقی اراکین کے ساتھ سنک ہو۔ لاگ اِن کے بغیر بھی ایپ آف لائن چلتی ہے۔</p><div class="btns"><button class="btn" data-act="gsign">🔐 گوگل سے لاگ اِن</button><button class="btn gray" data-act="close">بعد میں</button></div>');
+}
+
+/* ---------- سائیڈ مینو ---------- */
+const MENU=[['profile','🪪','میری پروفائل'],['monthly','🏆','ماہانہ پوزیشن'],['report','📊','رپورٹ'],['members','👥','اراکین (ٹیم)'],['check','🔧','فون کی جانچ'],['backup','💾','بیک اپ اور اکاؤنٹ']];
+function drawerOpen(){return $('#drawer').style.display!=='none'}
+function toggleMenu(open){
+ const d=$('#drawer');
+ if(open===undefined)open=!drawerOpen();
+ if(open){
+  const cur=ui.tab==='child'?'children':ui.tab;
+  const pf=prof(),gu=guser()||{};
+  $('#dside').innerHTML='<div class="dh flex">'+avatar({name:pf.name||gu.name||'🕌',photo:pf.photo},true)+'<div>'+esc(pf.name||gu.name||'جامع مسجد اقصیٰ')+'<small>'+esc(pf.role||gu.email||'حاضری ایپ')+'</small></div></div>'+MENU.map(m=>'<button data-act="tab" data-v="'+m[0]+'" class="'+(m[0]===cur?'on':'')+'"><span>'+m[1]+'</span>'+m[2]+'</button>').join('');
+ }
+ d.style.display=open?'block':'none';
+}
+
+/* ---------- آگے / پیچھے ---------- */
+const NAV=[];let navPos=0;
+const snap=()=>({tab:ui.tab,childId:ui.childId,prev:ui.prev});
+function pushNav(){
+ const s=snap(),c=NAV[navPos];
+ if(c&&c.tab===s.tab&&c.childId===s.childId)return;
+ NAV.length=navPos+1;NAV.push(s);navPos++;
+ try{history.pushState({i:navPos},'')}catch(e){}
+ navBtns();
+}
+function navBtns(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(ui.tab==='child'?'children':ui.tab)))}
+function goNav(i){
+ const s=NAV[i];if(!s)return;
+ navPos=i;ui.tab=s.tab;ui.childId=s.childId;ui.prev=s.prev;ui.q='';render();window.scrollTo(0,0);
+}
+window.addEventListener('popstate',e=>{
+ const i=e.state&&typeof e.state.i==='number'?e.state.i:0;
+ if(drawerOpen()){toggleMenu(false);try{history.go(navPos-i)}catch(x){}return}
+ if(document.querySelector('.ov')){closeModal();try{history.go(navPos-i)}catch(x){}return}
+ goNav(i);
+});
+function initNav(){NAV.length=0;NAV.push(snap());navPos=0;try{history.replaceState({i:0},'')}catch(e){}navBtns()}
+
+/* ---------- آواز سے حاضری ---------- */
+const nrm=s=>String(s||'').normalize('NFD').replace(/[ً-ٰٟ‌‍‎‏़]/g,'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/ۃ/g,'ہ').replace(/[ۓے]/g,'ی').replace(/ھ/g,'ہ').replace(/[،,.؟?!۔।:;"'()\-_\/]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+const A_LIST=['غیر حاضر','غیرحاضر','غیر حاضری','غائب','غایب','غیر موجود','غیرموجود','نہیں آئے','نہیں آیا','نہیں آئی','نہیں آئیں','ناغہ','गैर हाजिर','गैरहाजिर','गैर हाजिरी','गैर मौजूद','गेर हाजिर','गायब','नहीं आए','नहीं आया','नहीं आई','नहीं आये','नागा','ghair hazir','gair hazir','ghair haazir','ghayab','absent'];
+const L_LIST=['رخصت','رخصتی','چھٹی','چھٹیاں','چھٹی پر','لیو','रुख्सत','रुखसत','छुट्टी','छुट्टियाँ','लीव','अवकाश','rukhsat','chutti','leave'];
+const P_LIST=['حاضر','حاضری','موجود','آئے','آیا','آئی','آئیں','پریزنٹ','हाजिर','हाजिरी','मौजूद','आए','आया','आई','आये','उपस्थित','प्रेजेंट','hazir','haazir','present'];
+const REST_LIST=['باقی','بقیہ','سب','تمام','बाकी','सब','बाक़ी','baqi','baki','sab'];
+const FILL=new Set(['ہیں','ہے','ہوں','اور','نے','لی','لیا','لیں','کی','کا','کو','یہ','وہ','بھی','تھے','تھا','تھی','بچے','بچہ','طلبہ','طالب','علم','کل','آج','ہو','گئے','گیا','ہوئے','ہوا','رہے','رہا','یعنی','پھر','اب','صرف','ان','اس','کے','سے','میں','جی','پر','है','हैं','और','ने','ली','लिया','की','का','को','ये','वो','भी','थे','था','थी','बच्चे','बच्चा','आज','कल','पर','में','से','के','hain','hai','aur','ne','li','ki','ka','ko','bhi','par'].map(nrm).concat(REST_LIST.map(nrm)));
+const RESTSET=new Set(REST_LIST.map(nrm));
+const mkRx=l=>new RegExp(' ('+l.map(nrm).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+') ','g');
+const RX_A=mkRx(A_LIST),RX_L=mkRx(L_LIST),RX_P=mkRx(P_LIST);
+/* آواز کا ڈھانچہ (phonetic skeleton): اردو / ہندی / انگریزی حروف میں لکھے نام ایک جیسے بنیں */
+const SK_U={'ب':'B','پ':'B','ت':'T','ٹ':'T','ط':'T','ث':'S','س':'S','ص':'S','ج':'J','چ':'J','ح':'H','ہ':'H','خ':'KH','د':'D','ڈ':'D','ذ':'J','ز':'J','ض':'J','ظ':'J','ژ':'J','ر':'R','ڑ':'R','ش':'SH','غ':'GH','ف':'F','ق':'K','ک':'K','گ':'K','ل':'L','م':'M','ن':'N','ں':'N','و':'V','ی':'Y'};
+const SK_D={'क':'K','ख':'KH','ग':'K','घ':'K','च':'J','छ':'J','ज':'J','झ':'J','ट':'T','ठ':'T','ड':'D','ढ':'D','त':'T','थ':'T','द':'D','ध':'D','न':'N','ण':'N','प':'B','फ':'F','ब':'B','भ':'B','म':'M','य':'Y','र':'R','ल':'L','व':'V','श':'SH','ष':'SH','स':'S','ह':'H','ळ':'L'};
+const SK_L={b:'B',p:'B',t:'T',s:'S',c:'K',k:'K',q:'K',g:'K',j:'J',h:'H',d:'D',z:'J',r:'R',f:'F',l:'L',m:'M',n:'N',v:'V',w:'V',x:'K',y:'Y'};
+const DG={sh:'SH',kh:'KH',gh:'GH',ch:'J',ph:'F',th:'T',dh:'D',bh:'B'};
+function skel(w){
+ w=String(w).toLowerCase();const out=[];
+ for(let i=0;i<w.length;i++){
+  const ch=w[i],two=w.substr(i,2);let t=null;
+  if(DG[two]){t=DG[two];i++}
+  else t=SK_L[ch]||SK_D[ch]||SK_U[ch]||null;
+  if(!t)continue;
+  if((t==='V'||t==='Y')&&out.length)continue;
+  if(out[out.length-1]===t)continue;
+  out.push(t);
+ }
+ return out.join('');
+}
+function lev(a,b){const m=a.length,n=b.length,d=[];for(let i=0;i<=m;i++){d[i]=[i];}for(let j=1;j<=n;j++)d[0][j]=j;
+ for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n]}
+function matchWord(w,kids,alias){
+ const a=alias[w];
+ if(a){const k=kids.find(k=>k.c.id===a);if(k)return {ids:[k.c.id],how:'alias'}}
+ let c=kids.filter(k=>k.w.indexOf(w)>=0);
+ if(c.length===1)return {ids:[c[0].c.id],how:'exact'};
+ if(c.length>1)return {ids:c.map(k=>k.c.id),amb:1};
+ if(/[؀-ۿ]/.test(w)&&w.length>=3){
+  let best=9,bc=[];
+  kids.forEach(k=>k.w.forEach(x=>{if(x.length>=3){const d=lev(x,w);if(d<best){best=d;bc=[k]}else if(d===best&&bc.indexOf(k)<0)bc.push(k)}}));
+  if(best<=1)return bc.length===1?{ids:[bc[0].c.id],how:'fuzzy'}:{ids:bc.map(k=>k.c.id),amb:1};
+ }
+ const s=skel(w);
+ if(s.length>=2){
+  c=kids.filter(k=>k.s.indexOf(s)>=0);
+  if(c.length===1)return {ids:[c[0].c.id],how:'phonetic'};
+  if(c.length>1)return {ids:c.map(k=>k.c.id),amb:1};
+  if(s.length>=3){
+   let best=9,bc=[];
+   kids.forEach(k=>k.s.forEach(x=>{if(x.length>=3){const d=lev(x,s);if(d<best){best=d;bc=[k]}else if(d===best&&bc.indexOf(k)<0)bc.push(k)}}));
+   if(best<=1)return bc.length===1?{ids:[bc[0].c.id],how:'phonetic'}:{ids:bc.map(k=>k.c.id),amb:1};
+  }
+ }
+ const sc=kids.map(k=>({id:k.c.id,d:Math.min.apply(null,k.s.map(x=>lev(x,s)).concat([9]))})).sort((a,b)=>a.d-b.d).slice(0,4).map(x=>x.id);
+ return {ids:[],unknown:1,cand:sc};
+}
+function parseVoice(text,pool,alias){
+ alias=alias||{};
+ let t=' '+nrm(text)+' ';
+ [[RX_A,' @A '],[RX_L,' @L '],[RX_P,' @P ']].forEach(x=>{t=t.replace(x[0],x[1]).replace(x[0],x[1])});
+ const toks=t.trim().split(' ').filter(Boolean);
+ const items=[];let cur=[];
+ toks.forEach(w=>{if(w[0]==='@'&&w.length===2){items.push({t:cur.join(' ')});cur=[];items.push({m:w[1]})}else cur.push(w)});
+ items.push({t:cur.join(' ')});
+ const nonEmpty=items.filter(x=>x.m||x.t);
+ const prefix=nonEmpty.length&&nonEmpty[0].m;
+ const groups=[];
+ if(prefix){for(let i=0;i<items.length;i++)if(items[i].m){const nx=items[i+1];groups.push({m:items[i].m,s:nx&&nx.t?nx.t:''})}}
+ else{for(let i=0;i<items.length;i++)if(items[i].m){const pv=items[i-1];groups.push({m:items[i].m,s:pv&&pv.t?pv.t:''})}
+  const last=items[items.length-1];if(last.t&&groups.length)groups.push({m:null,s:last.t})}
+ const kids=pool.map(c=>{const n=nrm(c.name),w=n.split(' ').filter(Boolean);return {c:c,n:n,w:w,s:w.map(skel).filter(Boolean).concat([skel(n)]).filter((x,i,a)=>x&&a.indexOf(x)===i)}}).sort((a,b)=>b.n.length-a.n.length);
+ const marks={},heard={},probs=[];let rest=null;
+ groups.forEach(g=>{
+  let s=' '+g.s+' ';
+  const words=g.s.split(' ').filter(Boolean);
+  if(g.m&&words.some(w=>RESTSET.has(w)))rest=g.m;
+  if(!g.m){words.forEach(w=>{if(!FILL.has(w))probs.push({w:w,m:null,type:'nostatus',cand:[]})});return}
+  kids.forEach(k=>{if(k.n&&s.includes(' '+k.n+' ')){marks[k.c.id]=g.m;s=s.replace(' '+k.n+' ',' ')}});
+  s.trim().split(' ').filter(w=>w&&w.length>=2&&!FILL.has(w)).forEach(w=>{
+   const r=matchWord(w,kids,alias);
+   if(r.ids.length===1&&!r.amb){marks[r.ids[0]]=g.m;if(r.how!=='exact'){(heard[r.ids[0]]=heard[r.ids[0]]||[]).push({w:w,how:r.how})}}
+   else probs.push({w:w,m:g.m,type:r.amb?'amb':'unknown',cand:r.amb?r.ids:r.cand});
+  });
+ });
+ const nostatus=!groups.length&&!!nrm(text);
+ return {marks:marks,rest:rest,heard:heard,probs:probs,nostatus:nostatus};
+}
+/* ---------- آواز کی غلطیوں کا ریکارڈ (ٹریکنگ) ---------- */
+const vlogGet=()=>lsJ('aqsa_vlog',[]);
+function vlogSave(a){lsSet('aqsa_vlog',JSON.stringify(a.slice(-300)))}
+function vlogAdd(e){const a=vlogGet();a.push(Object.assign({t:new Date().toISOString()},e));vlogSave(a);return a.length-1}
+function vlogUpd(i,fn){const a=vlogGet();if(a[i]){fn(a[i]);vlogSave(a)}}
+const VL_TYPE={unknown:'نام نہیں پہچانا',amb:'ایک سے زیادہ بچوں سے ملتا ہے',nostatus:'حالت (حاضر/غیر حاضر/رخصت) نہیں سنی',fuzzy:'ملتا جلتا نام (اندازہ)',phonetic:'آواز سے ملا (اندازہ)',alias:'سیکھا ہوا نام',mic:'مائیک کی خرابی',empty:'کچھ سنائی نہیں دیا'};
+const stLbl={P:'حاضر',A:'غیر حاضر',L:'رخصت'};
+let rec=null;
+const slotLabel=(kind,slot)=>kind==='prayers'?((PRAYERS.find(x=>x[0]===slot)||[])[1]||'')+' کی نماز':((SESSIONS.find(x=>x[0]===slot)||[])[1]||'')+' کی قرآن کلاس';
+function voiceModal(text){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition,lg=lsGet('aqsa_vlang')||'ur-PK';
+ openModal('<h3>🎤 بول کر حاضری</h3><p class="mu">'+fmt(ui.date)+' — '+slotLabel(ui.tab,ui.slot[ui.tab])+'</p>'+
+ '<p class="mu">جو بچے غیر حاضر یا رخصت پر ہیں ان کے نام بولیں، مثلاً: "احمد غیر حاضر، بلال رخصت"۔ باقی سب بچے حاضر لگ جائیں گے۔</p>'+
+ '<div class="vbox"><button class="mic" id="micb" data-act="vmic">🎤</button><select id="vlang" style="width:auto">'+[['ur-PK','اردو'],['hi-IN','हिन्दी'],['en-IN','English']].map(x=>'<option value="'+x[0]+'"'+(lg===x[0]?' selected':'')+'>'+x[1]+'</option>').join('')+'</select><span class="mu" id="vst">'+(SR?'مائیک دبا کر بولیں':'کی بورڈ کا 🎤 دبا کر بولیں')+'</span></div>'+
+ '<textarea id="vtxt" style="min-height:90px" placeholder="بولا ہوا متن یہاں آئے گا">'+esc(text||'')+'</textarea>'+
+ '<div class="btns"><button class="btn" data-act="vparse">✔ حاضری لگائیں</button><button class="btn gray" data-act="vclose">منسوخ</button></div>');
+}
+function stopMic(){try{if(rec)rec.stop()}catch(e){}rec=null}
+function toggleMic(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast('اس ڈیوائس میں مائیک دستیاب نہیں — کی بورڈ کا 🎤 استعمال کریں');return}
+ if(rec){stopMic();return}
+ const ta=$('#vtxt'),base=ta.value.trim();
+ rec=new SR();rec.lang=lsGet('aqsa_vlang')||'ur-PK';rec.continuous=true;rec.interimResults=true;
+ rec.onstart=()=>{$('#micb').classList.add('rec');$('#vst').textContent='سن رہا ہے… بولتے رہیں، رکنے کے لیے دوبارہ دبائیں'};
+ rec.onresult=e=>{let tx='';for(let i=0;i<e.results.length;i++)tx+=e.results[i][0].transcript+' ';ta.value=(base?base+' ':'')+tx.trim()};
+ rec.onerror=e=>{const m={'not-allowed':'مائیک کی اجازت نہیں ملی','service-not-allowed':'مائیک کی اجازت نہیں ملی','network':'آواز پہچاننے کے لیے انٹرنیٹ چاہیے','no-speech':'آواز نہیں سنائی دی'};toast(m[e.error]||'مائیک میں مسئلہ: '+e.error);vlogAdd({type:'mic',code:e.error,lang:rec&&rec.lang})};
+ rec.onend=()=>{rec=null;const b=$('#micb');if(b)b.classList.remove('rec');const v=$('#vst');if(v)v.textContent='مائیک دبا کر بولیں'};
+ try{rec.start()}catch(e){rec=null;toast('مائیک شروع نہیں ہو سکا')}
+}
+function voiceRun(text){
+ if(!nrm(text)){toast('پہلے بولیں یا لکھیں');vlogAdd({type:'empty'});return}
+ const kind=ui.tab,slot=ui.slot[kind],pool=act();
+ const R=parseVoice(text,pool,S.aliases||{});
+ const vp={};Object.keys(R.marks).forEach(id=>vp[id]=R.marks[id]);
+ const probs=R.probs.filter(p=>p.type!=='nostatus');
+ const issues=probs.map(p=>({w:p.w,type:p.type,res:null}));
+ Object.keys(R.heard).forEach(id=>R.heard[id].forEach(x=>issues.push({w:x.w,type:x.how,res:(S.children.find(c=>c.id===id)||{}).name||''})));
+ if(R.nostatus)issues.push({w:'',type:'nostatus',res:null});
+ const li=vlogAdd({type:'voice',text:text,lang:lsGet('aqsa_vlang')||'ur-PK',n:Object.keys(vp).length,issues:issues});
+ if(!Object.keys(vp).length&&!probs.length&&!R.rest){toast('حالت نہیں سنی — نام کے ساتھ "غیر حاضر" یا "رخصت" بولیں');return}
+ ui.vs={text:text,vp:vp,orig:Object.assign({},R.marks),heard:R.heard,probs:probs.map(p=>Object.assign({res:null,as:null},p)),restExplicit:R.rest,li:li};
+ if(probs.length)renderPreview();else voiceApply();
+}
+function renderPreview(){
+ const V=ui.vs,all=act();
+ const probHtml=V.probs.map((p,idx)=>{
+  const first=p.cand.map(id=>all.find(c=>c.id===id)).filter(Boolean);
+  const others=all.filter(c=>p.cand.indexOf(c.id)<0);
+  return '<div class="vrow" style="flex-wrap:wrap"><span>'+(p.type==='amb'?'⚠':'❓')+' سنا: <b>'+esc(p.w)+'</b> ('+(p.m?stLbl[p.m]:'')+') — کون سا بچہ؟</span>'+
+   '<select data-vsel="'+idx+'"><option value="">— منتخب کریں —</option>'+first.map(c=>'<option value="'+c.id+'"'+(p.res===c.id?' selected':'')+'>'+esc(c.name)+'</option>').join('')+(others.length?'<optgroup label="باقی بچے">'+others.map(c=>'<option value="'+c.id+'"'+(p.res===c.id?' selected':'')+'>'+esc(c.name)+'</option>').join('')+'</optgroup>':'')+'<option value="-"'+(p.res==='-'?' selected':'')+'>نظر انداز کریں</option></select></div>';
+ }).join('');
+ openModal('<h3>نام کی تصدیق</h3><p class="mu">یہ نام صاف نہیں پہچانے گئے۔ ہر ایک کے لیے بچہ چنیں، ایپ اگلی بار یاد رکھے گی۔</p>'+probHtml+
+ '<div class="btns"><button class="btn" data-act="vapply">✔ حاضری لگائیں</button><button class="btn gray" data-act="vedit">واپس</button></div>');
+}
+function vsel(idx,val){
+ const V=ui.vs,p=V.probs[idx];
+ if(p.as&&V.vp[p.as]===p.m&&!V.orig[p.as])delete V.vp[p.as];
+ p.res=val||null;p.as=null;
+ if(val&&val!=='-'){if(!V.vp[val]){V.vp[val]=p.m;p.as=val}}
+ renderPreview();
+}
+function voiceApply(){
+ const V=ui.vs,kind=ui.tab,slot=ui.slot[kind],M={P:'p',A:'a',L:'l'},C={P:0,A:0,L:0};let learned=0;
+ S.aliases=S.aliases||{};
+ const hasP=Object.keys(V.vp).some(id=>V.vp[id]==='P');
+ const rest=V.restExplicit||(!hasP&&Object.keys(V.vp).length?'P':null);
+ Object.keys(V.vp).forEach(id=>{setStat(kind,ui.date,slot,id,M[V.vp[id]]);C[V.vp[id]]++});
+ if(rest)act().forEach(c=>{if(!V.vp[c.id]&&!getStat(kind,ui.date,slot,c.id)){setStat(kind,ui.date,slot,c.id,M[rest]);C[rest]++}});
+ V.probs.forEach(p=>{if(p.res&&p.res!=='-'){S.aliases[nrm(p.w)]=p.res;learned++}});
+ Object.keys(V.heard).forEach(id=>{if(V.vp[id])V.heard[id].forEach(x=>{if(!S.aliases[nrm(x.w)]){S.aliases[nrm(x.w)]=id;learned++}})});
+ save();
+ vlogUpd(V.li,e=>{e.applied=true;(e.issues||[]).forEach(is=>{const p=V.probs.find(x=>x.w===is.w&&x.type===is.type);
+   if(p){is.res=p.res==='-'?'نظر انداز':p.res?(S.children.find(c=>c.id===p.res)||{}).name:null;is.fixed=!!(p.res&&p.res!=='-')}
+   else if(is.res)is.fixed=true})});
+ closeModal();fillList();toast('حاضر '+C.P+' • غیر حاضر '+C.A+' • رخصت '+C.L+(learned?' • '+learned+' نام یاد کر لیے':''));
+}
+/* ٹریکنگ کی سکرین */
+function viewVlog(){
+ const a=vlogGet().slice().reverse(),al=S.aliases||{};
+ let tot=0,fixed=0,open=0,words={};
+ a.forEach(e=>(e.issues||[]).forEach(is=>{tot++;if(is.fixed||is.type==='alias')fixed++;else if(!e.applied)open++;if(is.w){words[is.w]=(words[is.w]||0)+1}}));
+ const top=Object.keys(words).sort((x,y)=>words[y]-words[x]).slice(0,6);
+ const mic=a.filter(e=>e.type==='mic').length;
+ return '<div class="card"><h2>🎤 آواز کی جانچ اور غلطیوں کا ریکارڈ</h2>'+
+ '<div class="sum"><span>کوششیں '+a.filter(e=>e.type==='voice').length+'</span><span class="l">مسائل '+tot+'</span><span class="p">درست/یاد '+fixed+'</span><span class="a">مائیک خرابی '+mic+'</span></div>'+
+ (top.length?'<p class="mu">سب سے زیادہ مسئلہ والے الفاظ: '+top.map(w=>esc(w)+' ('+words[w]+')').join('، ')+'</p>':'<p class="mu">ابھی کوئی مسئلہ ریکارڈ نہیں ہوا۔</p>')+
+ '<p class="mu">جب ایپ کوئی نام نہ پہچانے تو آپ فہرست سے بچہ چنتے ہیں؛ ایپ وہ لفظ یاد کر لیتی ہے، اس لیے اگلی بار وہی نام خود بخود صحیح لگے گا۔</p></div>'+
+ '<div class="card"><h2>یاد کیے ہوئے نام ('+Object.keys(al).length+')</h2>'+
+ (Object.keys(al).length?Object.keys(al).map(w=>{const c=S.children.find(x=>x.id===al[w]);return '<div class="vrow"><span>"'+esc(w)+'" ← <b>'+esc(c?c.name:'(بچہ نہیں ملا)')+'</b></span><button class="btn sm gray" data-act="aldel" data-v="'+esc(w)+'">ہٹائیں</button></div>'}).join(''):'<p class="mu">ابھی کوئی نام یاد نہیں کیا گیا۔</p>')+'</div>'+
+ '<div class="card"><h2>حالیہ ریکارڈ</h2>'+
+ (a.length?a.slice(0,40).map(e=>'<div class="lrow"><small class="mu">'+new Date(e.t).toLocaleString('ur-PK')+(e.lang?' • '+esc(e.lang):'')+'</small><br>'+
+   (e.type==='mic'?'<span style="color:var(--red)">'+VL_TYPE.mic+': '+esc(e.code||'')+'</span>':e.type==='empty'?VL_TYPE.empty:'<span dir="auto">'+esc(e.text||'')+'</span>'+
+   (e.issues&&e.issues.length?'<br>'+e.issues.map(is=>'<small style="color:'+((is.fixed||is.type==='alias')?'var(--g)':'var(--amb)')+'">• '+esc(VL_TYPE[is.type]||is.type)+(is.w?': "'+esc(is.w)+'"':'')+(is.res?' ← '+esc(is.res):'')+((is.fixed||is.type==='alias')?' ✔':'')+'</small>').join('<br>'):'<br><small class="mu">کوئی مسئلہ نہیں</small>')+(e.applied?'':'<br><small class="mu">درج نہیں کیا گیا</small>'))+'</div>').join(''):'<p class="mu">ابھی کوئی ریکارڈ نہیں۔</p>')+
+ (a.length?'<div class="btns"><button class="btn sm gray" data-act="vlogclr">ریکارڈ صاف کریں</button></div>':'')+'</div>';
+}
+
+
+/* ---------- والد سے رابطہ (کال / واٹس ایپ / SMS) ---------- */
+const COUNTRY='92';
+const ASCII_DIG=s=>String(s||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+function waNumber(ph){
+ let d=ASCII_DIG(ph).replace(/[^\d+]/g,'');
+ if(d[0]==='+')return d.slice(1).replace(/\D/g,'');
+ d=d.replace(/\D/g,'');
+ if(d.indexOf('00')===0)return d.slice(2);
+ if(d[0]==='0')return COUNTRY+d.slice(1);
+ if(d.length===10)return COUNTRY+d;
+ return d;
+}
+function openLink(url){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+const REASONS=[['absent','غیر حاضری'],['lesson','سبق ٹھیک نہیں سنایا'],['behave','استاد سے بدتمیزی'],['monthly','ماہانہ رپورٹ'],['other','دیگر']];
+function contactText(c,reason,ctx,date){
+ const sg=(()=>{const p=prof(),u=guser()||{};const n=p.name||u.name||'';return (n?n+(p.role?' ('+p.role+')':'')+'\n':'')+'جامع مسجد اقصیٰ'})();
+ const g='السلام علیکم! '+(c.father?c.father+' صاحب، ':'');
+ const dt=fmt(date||today());
+ if(reason==='monthly')return monthMsg(c,(ui.ct&&ui.ct.ym)||curYM())+'\n'+sg;
+ const T={
+  absent:g+'آپ کے بچے '+c.name+' آج ('+dt+') '+(ctx||'')+' میں غیر حاضر ہیں۔ براہ کرم وجہ سے آگاہ فرمائیں۔',
+  lesson:g+'آپ کے بچے '+c.name+' نے آج ('+dt+') سبق صحیح طرح نہیں سنایا۔ براہ کرم گھر پر سبق کی طرف توجہ فرمائیں۔',
+  behave:g+'آپ کے بچے '+c.name+' نے آج ('+dt+') استاد کے ساتھ بدتمیزی کی۔ براہ کرم بچے کو سمجھائیں، جزاک اللہ۔',
+  other:g
+ };
+ return (T[reason]||T.other)+'\n'+sg;
+}
+function quickContact(id,how){
+ const c=S.children.find(x=>x.id===id);if(!c)return;
+ if(!c.phone){contactModal(id,'absent','att');toast('پہلے والد کا فون نمبر درج کریں');return}
+ sendContact(c,how,contactText(c,'absent',slotLabel(ui.tab,ui.slot[ui.tab]),ui.date),c.phone);
+}
+function sendContact(c,how,text,phone){
+ const n=waNumber(phone);
+ if(!n){toast('فون نمبر درست نہیں');return}
+ if(how==='call')openLink('tel:+'+n);
+ else if(how==='sms')openLink('sms:+'+n+'?body='+encodeURIComponent(text));
+ else openLink('https://wa.me/'+n+'?text='+encodeURIComponent(text));
+}
+function contactModal(id,reason,ctxKind){
+ const c=S.children.find(x=>x.id===id);if(!c)return;
+ const att=ctxKind==='att'&&(ui.tab==='prayers'||ui.tab==='quran');
+ ui.ct={id:id,reason:reason||'other',ctx:att?slotLabel(ui.tab,ui.slot[ui.tab]):'',date:att?ui.date:today(),ym:(ctxKind&&String(ctxKind).indexOf('mon:')===0)?String(ctxKind).slice(4):null};
+ openModal('<h3>📞 والد سے رابطہ — '+esc(c.name)+'</h3><p class="mu">والد: '+esc(c.father||'—')+'</p>'+
+ '<label>والد کا فون نمبر</label><input id="c_phone" type="tel" dir="ltr" value="'+esc(c.phone)+'" placeholder="03xx-xxxxxxx">'+
+ '<label>وجہ</label><div class="chips">'+REASONS.map(r=>'<button class="chip '+(r[0]===ui.ct.reason?'on':'')+'" data-act="creason" data-v="'+r[0]+'">'+r[1]+'</button>').join('')+'</div>'+
+ '<label>پیغام (بھیجنے سے پہلے درست کر سکتے ہیں)</label><textarea id="c_txt" style="min-height:130px">'+esc(contactText(c,ui.ct.reason,ui.ct.ctx,ui.ct.date))+'</textarea>'+
+ '<div class="btns"><button class="btn" data-act="cwa">💬 واٹس ایپ</button><button class="btn" data-act="ccall">📞 کال</button><button class="btn gray" data-act="csms">✉ SMS</button></div>'+
+ '<div class="btns">'+(ui.ctBack?'<button class="btn gray" data-act="ctback">⬅ فہرست</button>':'')+'<button class="btn gray" data-act="close">بند کریں</button></div>');
+}
+function doContact(how){
+ const c=S.children.find(x=>x.id===ui.ct.id),ph=ASCII_DIG($('#c_phone').value.trim());
+ if(!ph){toast('والد کا فون نمبر لکھیں');return}
+ if(ph!==c.phone){c.phone=ph;touch('c|'+c.id);save()}
+ sendContact(c,how,$('#c_txt').value,ph);
+ if(ui.ct.reason==='monthly'&&how!=='call'){lsSet('aqsa_ms_'+(ui.ct.ym||curYM())+'_'+c.id,'1')}
+}
+
+
+/* ---------- فون کی جانچ ---------- */
+function envInfo(){
+ const pr=location.protocol,c=cfg(),u=guser();
+ const how=pr==='file:'?'فائل کی صورت میں (file://)':pr==='https:'?'ویب سائٹ (https) سے':pr==='http:'?(location.hostname==='localhost'?'localhost سے':'ویب (http) سے'):pr;
+ const warn=[];
+ if(pr==='file:')warn.push('ایپ فائل کی صورت میں کھلی ہے۔ بہت سے فونوں پر اس طرح کھولنے سے مائیک، گوگل لاگ اِن اور سنک نہیں چلتے۔ حل: ایپ کو HTTPS ویب پتے پر رکھ کر Chrome میں کھولیں اور "ہوم سکرین پر شامل کریں" کریں، یا APK بنائیں۔');
+ else if(!window.isSecureContext)warn.push('یہ صفحہ محفوظ (HTTPS) نہیں، اس لیے مائیک اور لاگ اِن بند رہیں گے۔');
+ if(!c)warn.push('آن لائن ڈیٹا بیس کا پتہ درج نہیں — اس کے بغیر سنک نہیں ہوگا ("بیک اپ اور اکاؤنٹ" میں لکھیں)۔');
+ else if(!u)warn.push('گوگل لاگ اِن نہیں ہوا — اس کے بغیر سنک نہیں ہوگا۔');
+ return {how:how,secure:!!window.isSecureContext,warn:warn,c:c,u:u};
+}
+function viewCheck(){
+ const d=ui.diag||{},E=envInfo();
+ const row=(k,t,btn)=>'<div class="vrow" style="flex-wrap:wrap"><span>'+(d[k]===true?'✅':d[k]===false?'❌':'⬜')+' '+t+(d[k+'m']?'<small class="mu" style="display:block;color:'+(d[k]===false?'var(--red)':'var(--mu)')+'">'+esc(d[k+'m'])+'</small>':'')+'</span>'+btn+'</div>';
+ const B=(v,t)=>'<button class="btn sm gray" data-act="dg" data-v="'+v+'">'+t+'</button>';
+ return '<div class="card"><h2>🔧 فون کی جانچ</h2>'+
+ '<p class="mu">ایپ کھلنے کا طریقہ: <b>'+E.how+'</b> • محفوظ صفحہ: <b>'+(E.secure?'ہاں':'نہیں')+'</b> • ڈیٹا بیس کا پتہ: <b>'+(E.c?'درج ہے':'درج نہیں')+'</b> • لاگ اِن: <b>'+(E.u?'ہے':'نہیں')+'</b></p>'+
+ E.warn.map(w=>'<div class="warn" style="margin:6px 0">⚠ '+esc(w)+'</div>').join('')+
+ '<p class="mu">ہر خانے کے بٹن دبا کر دیکھیں۔ جس پر ❌ آئے، اس کے نیچے وجہ لکھی آئے گی۔</p>'+
+ row('store','ڈیٹا فون میں محفوظ ہونا',B('store','جانچیں'))+
+ row('mic','مائیک (بول کر حاضری)',B('mic','جانچیں'))+
+ row('cam','کیمرہ (تصویر)',B('cam','کھولیں')+'<input type="file" id="dg_cam" accept="image/*" capture="environment" style="display:none">')+
+ row('gal','گیلری',B('gal','کھولیں')+'<input type="file" id="dg_gal" accept="image/*" style="display:none">')+
+ row('net','انٹرنیٹ',B('net','جانچیں'))+
+ row('login','گوگل لاگ اِن',E.u?'<span class="tag">'+esc(E.u.email||'لاگ اِن')+'</span>':'<button class="btn sm gray" data-act="gsign">لاگ اِن</button>')+
+ row('sync','آن لائن سنک',B('sync','سنک کریں'))+
+ row('wa','واٹس ایپ',B('wa','کھولیں'))+
+ row('call','فون کال',B('call','ڈائلر کھولیں'))+'</div>';
+}
+const errUr=e=>{const n=e&&e.name,m=(e&&e.message)||String(e);
+ if(n==='NotAllowedError'||/denied|permission/i.test(m))return 'اجازت نہیں ملی — فون کی سیٹنگ ← ایپ/براؤزر ← اجازتیں ← مائیک/کیمرہ آن کریں';
+ if(n==='NotFoundError')return 'اس فون میں مائیک نہیں ملا';
+ if(n==='NotReadableError')return 'مائیک کوئی اور ایپ استعمال کر رہی ہے';
+ if(n==='SecurityError')return 'سیکیورٹی پابندی — صفحہ HTTPS سے کھولیں';
+ return m};
+async function runDiag(k){
+ ui.diag=ui.diag||{};const d=ui.diag;
+ const fin=(ok,m)=>{d[k]=ok;d[k+'m']=m||'';if(ui.tab==='check')render()};
+ const E=envInfo();
+ try{
+  if(k==='store'){
+   const db=await idb();await new Promise((res,rej)=>{const tx=db.transaction(ST,'readwrite');tx.objectStore(ST).put(Date.now(),'diag');tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});
+   let per='';try{per=navigator.storage&&navigator.storage.persisted?(await navigator.storage.persisted()?' (مستقل)':' (عارضی — فون صفائی میں مٹ سکتا ہے، بیک اپ رکھیں)'):''}catch(e){}
+   fin(true,'ڈیٹا محفوظ ہو رہا ہے'+per);
+  }else if(k==='mic'){
+   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+   if(!window.isSecureContext)return fin(false,'صفحہ محفوظ (HTTPS) نہیں — مائیک کے لیے ایپ HTTPS ویب پتے سے یا APK کی صورت میں کھولنی ہوگی');
+   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return fin(false,'اس براؤزر/ایپ میں مائیک کی سہولت ہی نہیں۔ Chrome میں کھول کر دیکھیں');
+   const st=await navigator.mediaDevices.getUserMedia({audio:true});st.getTracks().forEach(t=>t.stop());
+   if(!SR)return fin(true,'مائیک چلتا ہے مگر اس ایپ میں براہ راست "آواز پہچاننا" نہیں۔ حل: Chrome میں کھولیں، یا بولنے کے خانے میں کی بورڈ کا 🎤 دبائیں');
+   if(!navigator.onLine)return fin(true,'مائیک ٹھیک ہے، مگر آواز پہچاننے کے لیے انٹرنیٹ چاہیے (گوگل کی سروس)');
+   fin(true,'مائیک اور آواز پہچاننا دونوں موجود ہیں');
+  }else if(k==='cam'){$('#dg_cam').click()}
+  else if(k==='gal'){$('#dg_gal').click()}
+  else if(k==='net'){
+   if(!navigator.onLine)return fin(false,'فون کہہ رہا ہے انٹرنیٹ بند ہے — ڈیٹا/وائی فائی آن کریں');
+   d.net=null;d.netm='جانچ ہو رہی ہے…';render();
+   const tryUrl=async(u)=>{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),8000);try{await fetch(u+(u.indexOf('?')>0?'&':'?')+'_='+Date.now(),{mode:'no-cors',cache:'no-store',signal:ctl.signal});return true}catch(e){return false}finally{clearTimeout(t)}};
+   const a=await tryUrl('https://www.gstatic.com/generate_204');
+   const c=cfg();const f=c?await tryUrl(baseUrl(c)+'/.json?shallow=true'):null;
+   if(a&&f!==false)fin(true,'انٹرنیٹ چل رہا ہے'+(c?' اور آپ کا ڈیٹا بیس پہنچ میں ہے':''));
+   else if(a&&f===false)fin(false,'انٹرنیٹ ہے مگر آپ کا ڈیٹا بیس پتہ نہیں کھل رہا — پتہ غلط تو نہیں؟ ('+baseUrl(c)+')');
+   else fin(false,'انٹرنیٹ سے رابطہ نہیں ہو سکا۔ ڈیٹا/وائی فائی چیک کریں۔ اگر ایپ کسی اور ایپ (واٹس ایپ/فائل منیجر) کے اندر کھلی ہے تو اسے Chrome میں کھولیں');
+  }else if(k==='sync'){
+   if(!E.c)return fin(false,'آن لائن ڈیٹا بیس کا پتہ درج نہیں۔ مینو ← بیک اپ اور اکاؤنٹ میں Firebase کا پتہ اور API Key لکھیں');
+   if(!E.u)return fin(false,'پہلے گوگل لاگ اِن کریں');
+   if(!navigator.onLine)return fin(false,'انٹرنیٹ بند ہے');
+   d.sync=null;d.syncm='سنک ہو رہا ہے…';render();
+   SY.busy=false;await syncNow(true);
+   fin(SY.msg.indexOf('✔')===0,SY.msg.replace(/^[^ ]+ /,''));
+  }else if(k==='wa'){openLink('https://wa.me/?text='+encodeURIComponent('ٹیسٹ'));toast('اگر واٹس ایپ کھل گیا تو ٹھیک ہے')}
+  else if(k==='call'){openLink('tel:');toast('اگر ڈائلر کھل گیا تو ٹھیک ہے')}
+ }catch(e){fin(false,errUr(e))}
+}
+/* ---------- ڈھانچہ ---------- */
+function fillList(){
+ const l=$('#list');if(!l)return;const t=ui.tab;
+ l.innerHTML=t==='lessons'?listLessons():t==='children'?listChildren():listAtt(t);
+ const s=$('#sum');if(s)s.innerHTML=sumAtt(t);
+}
+function backupWarn(){
+ if(!S.children.length)return '';
+ const lb=getLB();
+ const days=lb?Math.floor((parse(today())-parse(lb))/864e5):999;
+ const dom=new Date().getDate(),monthEnd=dom>=26||dom<=3;
+ if(days<7&&!(monthEnd&&days>3))return '';
+ return '<div class="warn">⚠ '+(days>=7?(lb?'آپ نے '+days+' دن سے بیک اپ نہیں لیا۔':'آپ نے ابھی تک بیک اپ نہیں لیا۔'):'📅 مہینے کے اختتام/آغاز پر ماہانہ بیک اپ لے لیں۔')+' <a href="#" data-act="bkshare">📤 شیئر کریں</a> • <a href="#" data-act="tab" data-v="backup">بیک اپ</a></div>';
+}
+function render(){
+ const t=ui.tab;
+ {const d=new Date();$('#hdate').textContent=DAYS[d.getDay()]+' '+pad(d.getDate())+'-'+pad(d.getMonth()+1)}
+ navBtns();
+ if(!SY.msg)setSY('');else setSY(SY.msg);
+ $('#warn').innerHTML=backupWarn();
+ const V={prayers:()=>viewAtt('prayers'),quran:()=>viewAtt('quran'),lessons:viewLessons,children:viewChildren,child:viewChild,report:viewReport,backup:viewBackup,profile:viewProfile,members:viewMembers,monthly:viewMonthly,check:viewCheck};
+ $('#view').innerHTML=(['prayers','quran','lessons','children','monthly','report'].indexOf(t)>=0?grpBar():'')+V[t]();
+ fillList();
+ if(t==='members')loadMembers();
+}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-act]');if(!t)return;
+ const a=t.dataset.act,id=t.dataset.id,v=t.dataset.v;
+ if(t.tagName==='A')e.preventDefault();
+ switch(a){
+  case 'menu':toggleMenu();break;
+  case 'dg':runDiag(v);break;
+  case 'grp':ui.grp=v;render();break;
+  case 'hol':toggleHol(ui.tab,ui.date);render();break;
+  case 'wk':ui.wkOpen=true;toggleWeekoff(ui.tab,+v);render();break;
+  case 'tab':toggleMenu(false);ui.tab=v;ui.q='';render();window.scrollTo(0,0);pushNav();break;
+  case 'slot':ui.slot[ui.tab]=v;render();break;
+  case 'day':ui.date=addDays(ui.date,+t.dataset.n);render();break;
+  case 'today':ui.date=today();render();break;
+  case 'set':{const sl=ui.slot[ui.tab],cur=getStat(ui.tab,ui.date,sl,id);setStat(ui.tab,ui.date,sl,id,cur===v?null:v);fillList();break}
+  case 'allp':{const sl=ui.slot[ui.tab];let n=0;act().forEach(c=>{if(!getStat(ui.tab,ui.date,sl,c.id)){setStat(ui.tab,ui.date,sl,c.id,'p');n++}});fillList();toast(n+' بچے حاضر لگا دیے گئے');break}
+  case 'close':closeModal();break;
+  case 'ppcam':$('#p_cam').click();break;
+  case 'ppgal':$('#p_file').click();break;
+  case 'pprm':ui.tmpPP='';$('#p_pv').innerHTML=avatar({name:$('#p_name').value},true);break;
+  case 'pickcam':$('#f_cam').click();break;
+  case 'pickgal':$('#f_file').click();break;
+  case 'rmphoto':ui.tmpPhoto='';{const nm=$('#f_name').value.trim();$('#f_pv').innerHTML=avatar({name:nm},true)}break;
+  case 'gsign':googleSignIn();break;
+  case 'gout':googleSignOut();break;
+  case 'addchild':childForm();break;
+  case 'editchild':childForm(id);break;
+  case 'savechild':saveChild(id,t.dataset.next);break;
+  case 'delchild':{const c=S.children.find(x=>x.id===id);
+   confirmBox('"'+c.name+'" کو مستقل حذف کریں؟ اس بچے کی تمام حاضری، سبق اور رپورٹ کا ریکارڈ ہمیشہ کے لیے ختم ہو جائے گا اور واپس نہیں آئے گا۔ اگر ریکارڈ رکھنا ہے تو حذف کے بجائے "میوٹ" کریں۔',()=>{deleteChild(id);ui.tab='children';render();pushNav();toast('بچہ مستقل حذف ہو گیا')},'ہاں، مستقل حذف کریں');break}
+  case 'mute':{const c=S.children.find(x=>x.id===id);
+   if(c.muted){c.muted=false;touch('c|'+id);save();render();toast('بچہ دوبارہ فعال ہو گیا')}
+   else confirmBox('"'+c.name+'" کو میوٹ کر دیں؟ یہ حاضری اور سبق کی فہرست میں نظر نہیں آئے گا، مگر اس کا پورا ریکارڈ اور رپورٹ محفوظ رہے گی۔ جب چاہیں دوبارہ فعال کر سکتے ہیں۔',()=>{c.muted=true;touch('c|'+id);save();render();toast('بچہ میوٹ ہو گیا')},'ہاں، میوٹ کریں');
+   break}
+  case 'open':ui.childId=id;ui.prev=ui.tab;ui.tab='child';ui.q='';render();window.scrollTo(0,0);pushNav();break;
+  case 'back':if(navPos>0)history.back();else{ui.tab='children';render()}break;
+  case 'voice':voiceModal('');break;
+  case 'vmic':toggleMic();break;
+  case 'vclose':stopMic();closeModal();break;
+  case 'vparse':stopMic();voiceRun($('#vtxt').value);break;
+  case 'contact':ui.ctBack=null;contactModal(id,v,t.dataset.x);break;
+  case 'monlist':monthListModal(ui.mon||curYM());break;
+  case 'monc':contactModal(id,'monthly','mon:'+v);break;
+  case 'ctback':monthListModal(ui.ctBack||curYM());break;
+  case 'creason':{ui.ct.reason=v;if(v==='monthly'&&!ui.ct.ym)ui.ct.ym=curYM();const c=S.children.find(x=>x.id===ui.ct.id);$('#c_txt').value=contactText(c,v,ui.ct.ctx,ui.ct.date);document.querySelectorAll('.chips .chip').forEach(x=>x.classList.toggle('on',x.dataset.v===v));break}
+  case 'cwa':doContact('wa');break;
+  case 'ccall':doContact('call');break;
+  case 'csms':doContact('sms');break;
+  case 'qwa':quickContact(id,'wa');break;
+  case 'qcall':quickContact(id,'call');break;
+  case 'mprev':case 'mnext':{const k=a==='mprev'?-1:1;
+   if(id==='mv')ui.mon=addMon(ui.mon||curYM(),k);else if(id==='cm')ui.cmon=addMon(ui.cmon||curYM(),k);else ui.rep.month=addMon(ui.rep.month,k);render();break}
+  case 'monrep':ui.rep.kind='monthly';ui.rep.month=ui.mon||curYM();ui.tab='report';render();window.scrollTo(0,0);pushNav();break;
+  case 'vedit':voiceModal(ui.vs?ui.vs.text:'');break;
+  case 'alclr':confirmBox('آواز سے یاد کیے ہوئے تمام نام صاف کر دیں؟',()=>{S.aliases={};save();toast('صاف ہو گئے')});break;
+  case 'vlogclr':confirmBox('آواز کا تمام ریکارڈ صاف کریں؟ (یاد کیے ہوئے نام باقی رہیں گے)',()=>{vlogSave([]);render()});break;
+  case 'vapply':voiceApply();break;
+  case 'addlesson':lessonForm(null,id);break;
+  case 'editlesson':lessonForm(id);break;
+  case 'savelesson':saveLesson(id,v);break;
+  case 'dellesson':confirmBox('کیا یہ سبق حذف کر دیں؟',()=>{touch('l|'+id,{del:1});S.lessons=S.lessons.filter(l=>l.id!==id);save();render()});break;
+  case 'print':try{window.print()}catch(err){toast('پرنٹ دستیاب نہیں')}break;
+  case 'csv':exportCSV();break;
+  case 'backup':doBackup();break;
+  case 'bkshare':shareBackup();break;
+  case 'sysave':{const u=$('#sy_url').value.trim();if(!u){toast('ڈیٹا بیس کا پتہ لکھیں');break}
+   lsSet('aqsa_sync',JSON.stringify({url:u,apiKey:$('#sy_api').value.trim()}));lsSet('aqsa_pull','0');
+   toast('محفوظ ہو گیا');render();break}
+  case 'saveprof':saveProfile();break;
+  case 'role':{if(v==='*'){$('#p_role').value='';$('#p_role').focus()}else{$('#p_role').value=$('#p_role').value===v?'':v}
+   document.querySelectorAll('.chips .chip').forEach(x=>x.classList.toggle('on',x.dataset.v===$('#p_role').value||(x.dataset.v==='*'&&$('#p_role').value&&ROLES.indexOf($('#p_role').value)<0)));break}
+  case 'memload':loadMembers();break;
+  case 'memgrp':memPatch(id,{groupsText:$('#mg_'+id).value.split(/[,،]/).map(s=>s.trim()).filter(Boolean).join('،')});break;
+  case 'memset':memPatch(id,{status:v});break;
+  case 'memadmin':confirmBox('اس رکن کو منتظم بنا دیں؟ منتظم دوسروں کو منظور یا بند کر سکتا ہے۔',()=>memPatch(id,{admin:true}),'ہاں');break;
+  case 'synow':syncNow(true);break;
+  case 'restore':$('#rf').click();break;
+ }
+});
+document.addEventListener('change',e=>{
+ const el=e.target,id=el.id||'';
+ if(id==='dt'){ui.date=el.value||today();render()}
+ else if(id.indexOf('r_')===0){ui.rep[id.slice(2)]=el.value||(id==='r_from'?monthStart():id==='r_to'?today():'');render()}
+ else if(id.indexOf('c_')===0){ui.cr[id.slice(2)]=el.value||(id==='c_from'?monthStart():today());render()}
+ else if(id==='rf')restoreFile(el.files[0],el);
+ else if(id==='vlang')lsSet('aqsa_vlang',el.value);
+ else if((id==='dg_cam'||id==='dg_gal')&&el.files[0]){ui.diag=ui.diag||{};const k=id==='dg_cam'?'cam':'gal';ui.diag[k]=true;ui.diag[k+'m']='تصویر مل گئی';el.value='';render()}
+ else if(/^(mv|cm|rp)_[my]$/.test(id)){const k=id.slice(0,2),ym=$('#'+k+'_y').value+'-'+$('#'+k+'_m').value;if(k==='mv')ui.mon=ym;else if(k==='cm')ui.cmon=ym;else ui.rep.month=ym;render()}
+ else if(el.dataset&&el.dataset.vsel!==undefined)vsel(+el.dataset.vsel,el.value);
+ else if((id==='p_file'||id==='p_cam')&&el.files[0]){shrinkPhoto(el.files[0],d=>{ui.tmpPP=d;$('#p_pv').innerHTML='<img class="av big" src="'+d+'" alt="">'},160);el.value=''}
+ else if((id==='f_file'||id==='f_cam')&&el.files[0]){shrinkPhoto(el.files[0],d=>{ui.tmpPhoto=d;$('#f_pv').innerHTML='<img class="av big" src="'+d+'" alt="">';});el.value=''}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){ui.q=e.target.value;fillList()}});
+
+try{if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+(async function(){
+ const d=await load();
+ if(d&&typeof d==='object'){
+  S={children:Array.isArray(d.children)?d.children:[],prayers:d.prayers||{},quran:d.quran||{},lessons:Array.isArray(d.lessons)?d.lessons:[],mod:d.mod||0,meta:d.meta||{},aliases:d.aliases||{},holidays:d.holidays||{},settings:d.settings||{}};
+ }
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+ render();
+ initNav();
+ schedSync(500);
+ setTimeout(welcome,600);
+})();
+</script>
+</body>
+</html>
